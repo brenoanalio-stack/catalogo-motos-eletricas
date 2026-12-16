@@ -48,9 +48,10 @@
   .stat b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:24px;line-height:1}
   .stat span{font-size:11px;color:var(--muted)}
 
-  .videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:22px}
+  .videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:22px;align-items:start}
   .videos figure{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-  .videos video{width:100%;aspect-ratio:16/9;background:#000;display:block}
+  .videos figure.wide{grid-column:1/-1}
+  .videos video{width:100%;max-height:75vh;background:#000;display:block;object-fit:contain}
   .videos figcaption{padding:10px 14px;font-size:14px;color:var(--muted)}
 
   dialog{border:1px solid var(--line);padding:0;background:var(--card);color:var(--text);border-radius:var(--r);width:min(1020px,94vw);max-height:92vh}
@@ -149,8 +150,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const hv=document.getElementById('hero-video'),sb=document.getElementById('sound');
 sb.onclick=()=>{hv.muted=!hv.muted;sb.setAttribute('aria-pressed',!hv.muted);sb.textContent=hv.muted?'🔇 Ativar som':'🔊 Som ligado'};
 
-document.getElementById('video-list').innerHTML=VIDEOS_GERAIS.map(([src,t])=>
-  `<figure><video src="${src}" controls preload="metadata" playsinline></video><figcaption>${esc(t)}</figcaption></figure>`).join('');
+document.getElementById('video-list').innerHTML=VIDEOS_GERAIS.map(([src,t],i)=>
+  `<figure${i===0?' class="wide"':''}><video src="${src}" controls preload="metadata" playsinline></video><figcaption>${esc(t)}</figcaption></figure>`).join('');
 
 fetch('motos.json').then(r=>r.json()).then(d=>{
   motos=d.motos;base=d.base_imagens;
