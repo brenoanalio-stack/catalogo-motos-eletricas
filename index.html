@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de Motos Elétricas</title>
+<style>
+  :root{--bg:#0d0f12;--card:#161a1f;--line:#262c34;--text:#eef1f4;--muted:#9aa4b0;--accent:#2fe0a0;--r:14px}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:48px 20px 24px;max-width:1200px;margin:auto}
+  header small{color:var(--accent);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:8px 0 8px}
+  header p{color:var(--muted);max-width:620px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;max-width:1200px;margin:0 auto;padding:0 20px 20px;position:sticky;top:0;background:var(--bg);z-index:5;padding-top:12px}
+  .filters button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+  .filters button[aria-pressed=true]{background:var(--accent);color:#04140d;border-color:var(--accent);font-weight:600}
+  main{max-width:1200px;margin:auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;transition:border-color .15s,transform .15s}
+  .card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-2px);outline:none}
+  .card .img{aspect-ratio:4/3;background:radial-gradient(circle at 50% 60%,#232a33,#13171c);display:grid;place-items:center}
+  .card img{width:100%;height:100%;object-fit:contain;padding:12px}
+  .card .info{padding:14px 16px 16px}
+  .tag{font-size:12px;color:var(--muted)}
+  .card h2{font-size:20px;margin:2px 0 10px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .stat{background:#0f1216;border-radius:8px;padding:6px 8px}
+  .stat b{display:block;font-size:16px}
+  .stat span{font-size:11px;color:var(--muted)}
+  dialog{border:none;padding:0;background:var(--card);color:var(--text);border-radius:var(--r);width:min(980px,94vw);max-height:92vh}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  .modal{display:grid;grid-template-columns:1.1fr 1fr}
+  @media(max-width:760px){.modal{grid-template-columns:1fr}}
+  .gal{background:#0f1216;padding:16px}
+  .gal .main{aspect-ratio:4/3;display:grid;place-items:center}
+  .gal .main img{max-width:100%;max-height:100%;object-fit:contain}
+  .thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:10px}
+  .thumbs button{flex:0 0 60px;height:60px;border:2px solid transparent;border-radius:8px;background:#1b2027;padding:2px;cursor:pointer}
+  .thumbs button[aria-current=true]{border-color:var(--accent)}
+  .thumbs img{width:100%;height:100%;object-fit:contain}
+  .det{padding:24px;overflow-y:auto;max-height:92vh}
+  .det h2{font-size:30px;margin:2px 0 6px}
+  .det p{color:var(--muted);margin:12px 0}
+  .det ul{padding-left:18px;columns:2;column-gap:20px;font-size:14px}
+  @media(max-width:520px){.det ul{columns:1}}
+  .det li{margin-bottom:4px;break-inside:avoid}
+  .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:none;background:#000a;color:#fff;font-size:20px;cursor:pointer}
+  .badge{display:inline-block;background:#2fe0a01a;color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-left:6px}
+  a.manual{display:inline-block;margin-top:16px;color:var(--accent)}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 40px}
+</style>
+</head>
+<body>
+<header>
+  <small>Mobilidade elétrica</small>
+  <h1>Catálogo de motos elétricas</h1>
+  <p>Scooters, bikes, triciclos e ciclomotores da linha MotoChefe. Toque em um modelo para ver fotos e especificações.</p>
+</header>
+<nav class="filters" id="filters" aria-label="Filtrar modelos"></nav>
+<main id="grid"></main>
+<footer>Imagens e especificações: motochefebrasil.com.br · Catálogo de apresentação.</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div style="position:relative">
+    <button class="close" aria-label="Fechar" onclick="dlg.close()">×</button>
+    <div class="modal">
+      <div class="gal"><div class="main"><img id="dlg-img" alt=""></div><div class="thumbs" id="dlg-thumbs"></div></div>
+      <div class="det">
+        <span class="tag" id="dlg-tag"></span>
+        <h2 id="dlg-title"></h2>
+        <div class="stats" id="dlg-stats"></div>
+        <p id="dlg-desc"></p>
+        <ul id="dlg-specs"></ul>
+        <a class="manual" id="dlg-manual" target="_blank" rel="noopener">Baixar manual (PDF)</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const grid=document.getElementById('grid'),filters=document.getElementById('filters'),dlg=document.getElementById('dlg');
+let motos=[],base='';
+const label=m=>m.tipo==='Scooter'||m.tipo==='Triciclo'?`${m.tipo} · ${m.categoria}`:`${m.tipo} · ${m.categoria}`;
+const stats=m=>`<div class="stat"><b>${m.velocidade_kmh}</b><span>km/h</span></div><div class="stat"><b>${m.potencia_w}</b><span>watts</span></div><div class="stat"><b>${m.autonomia_km}</b><span>km autonomia</span></div>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+fetch('motos.json').then(r=>r.json()).then(d=>{
+  motos=d.motos;base=d.base_imagens;
+  const cats=['Todos','Scooter','Bike','Triciclo','Ciclomotor'];
+  filters.innerHTML=cats.map((c,i)=>`<button aria-pressed="${i===0}" data-f="${c}">${c}</button>`).join('');
+  filters.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)};
+  render('Todos');
+});
+
+function render(f){
+  const list=motos.filter(m=>f==='Todos'||m.tipo===f||m.categoria===f);
+  grid.innerHTML=list.map(m=>`<button class="card" data-slug="${m.slug}">
+    <div class="img"><img src="${m.fotos[0]}" alt="${esc(m.nome)}" loading="lazy"></div>
+    <div class="info"><span class="tag">${esc(label(m))}</span><h2>${esc(m.nome)}</h2><div class="stats">${stats(m)}</div></div></button>`).join('');
+}
+grid.onclick=e=>{const c=e.target.closest('.card');if(c)open(motos.find(m=>m.slug===c.dataset.slug))};
+
+function open(m){
+  document.getElementById('dlg-tag').textContent=label(m);
+  document.getElementById('dlg-title').innerHTML=esc(m.nome)+(m.destaque?`<span class="badge">${esc(m.destaque)}</span>`:'');
+  document.getElementById('dlg-stats').innerHTML=stats(m);
+  document.getElementById('dlg-desc').textContent=[m.resumo,m.descricao].filter(Boolean).join(' ');
+  document.getElementById('dlg-specs').innerHTML=m.especificacoes.map(s=>`<li>${esc(s)}</li>`).join('');
+  const man=document.getElementById('dlg-manual');man.href=base+m.manual;man.hidden=!m.manual;
+  const img=document.getElementById('dlg-img'),th=document.getElementById('dlg-thumbs');
+  const show=i=>{img.src=m.fotos[i];img.alt=m.nome;th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',i===j))};
+  th.innerHTML=m.fotos.map((f,i)=>`<button aria-label="Foto ${i+1}"><img src="${f}" alt="" loading="lazy"></button>`).join('');
+  th.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i));
+  show(0);dlg.showModal();
+}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+</script>
+</body>
+</html>
