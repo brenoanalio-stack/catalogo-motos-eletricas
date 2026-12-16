@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogo de Motos Elétricas</title>
+<title>Catálogo MotoChefe · Motos Elétricas</title>
+<link rel="icon" href="marca/simbolo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
@@ -15,6 +16,19 @@
   h1,h2,h3,.bebas{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
   em.accent{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--gold);font-weight:400}
   video.ambient{object-fit:cover;display:block;background:#000;pointer-events:none}
+
+  /* Barra com a marca */
+  .topbar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px max(20px,calc((100vw - 1200px)/2));transition:background .25s,padding .25s}
+  .topbar.solid{background:rgba(9,9,9,.92);backdrop-filter:blur(6px);padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .topbar img{height:34px;width:auto;display:block;opacity:0;transition:opacity .25s}
+  .topbar.solid img{opacity:1}
+  .topbar nav{display:flex;gap:22px}
+  .topbar nav a{color:var(--text);text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+  .topbar nav a:hover{color:var(--gold)}
+  @media(max-width:520px){.topbar nav{display:none}}
+  section[id]{scroll-margin-top:70px}
+  .hero .brand{height:clamp(56px,9vw,96px);width:auto;display:block;margin:12px 0 6px}
+  .note{font-size:12px;color:#cfc8b8;opacity:.75;margin-top:18px}
 
   /* Topo: vídeo de fundo */
   .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
@@ -97,13 +111,20 @@
 </head>
 <body>
 
+<div class="topbar" id="topbar">
+  <a href="#"><img src="marca/logo-branco.svg" alt="MotoChefe"></a>
+  <nav aria-label="Seções"><a href="#modelos">Modelos</a><a href="#parceria">Palmeiras</a><a href="#franquia">Franquia</a></nav>
+</div>
+
 <header class="hero">
   <video class="ambient" src="videos/geral/comercial.mp4" poster="imagens/sofia/principal.webp" autoplay muted loop playsinline></video>
   <div class="in">
-    <span class="eyebrow">Mobilidade elétrica</span>
-    <h1>Catálogo de<br>motos elétricas</h1>
+    <span class="eyebrow">Catálogo de motos elétricas</span>
+    <img class="brand" src="marca/logo-branco.svg" alt="MotoChefe">
+    <h1>Líder em mobilidade<br>elétrica leve</h1>
     <p>Scooters, bikes, triciclos e ciclomotores da linha MotoChefe — <em class="accent">sem CNH, sem combustível, com estilo.</em></p>
     <a class="btn" href="#modelos">Conheça os modelos →</a>
+    <p class="note">Catálogo de apresentação · site oficial: motochefebrasil.com.br</p>
   </div>
 </header>
 
@@ -126,7 +147,7 @@
   <div class="grid" id="grid"></div>
 </section>
 
-<section>
+<section id="parceria">
   <div class="split rev">
     <div class="media square"><video class="ambient" data-src="videos/geral/palmeiras.mp4" muted loop playsinline preload="none"></video></div>
     <div>
@@ -137,7 +158,7 @@
   </div>
 </section>
 
-<section>
+<section id="franquia">
   <div class="split franq">
     <div><video src="videos/geral/franqueado.mp4" controls preload="none" playsinline poster="imagens/r10-signature/principal.webp"></video></div>
     <div>
@@ -246,6 +267,10 @@ function play(v){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=
 const watch=(root)=>new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.dataset.visible=e.isIntersecting?'1':'0';
   if(e.isIntersecting&&!(root===null&&dlg.open))play(v);else v.pause()}),{root,threshold:.25});
 const pageIO=watch(null),featIO=watch(dlg);
+// barra com a marca fica sólida ao rolar
+const tb=document.getElementById('topbar');
+const onScroll=()=>tb.classList.toggle('solid',scrollY>innerHeight*.5);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 pageVideos().forEach(v=>pageIO.observe(v));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 </script>
