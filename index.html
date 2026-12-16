@@ -4,67 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo de Motos Elétricas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0d0f12;--card:#161a1f;--line:#262c34;--text:#eef1f4;--muted:#9aa4b0;--accent:#2fe0a0;--r:14px}
+  :root{--bg:#090909;--card:#141414;--line:#2a2a2a;--text:#f4f1ea;--muted:#a8a296;--gold:#DBB42C;--gold2:#B18D11;--grad:linear-gradient(135deg,#DBB42C,#B18D11);--r:4px}
   *{box-sizing:border-box;margin:0}
-  body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  header{padding:48px 20px 24px;max-width:1200px;margin:auto}
-  header small{color:var(--accent);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
-  h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:8px 0 8px}
-  header p{color:var(--muted);max-width:620px}
-  .filters{display:flex;gap:8px;flex-wrap:wrap;max-width:1200px;margin:0 auto;padding:0 20px 20px;position:sticky;top:0;background:var(--bg);z-index:5;padding-top:12px}
-  .filters button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
-  .filters button[aria-pressed=true]{background:var(--accent);color:#04140d;border-color:var(--accent);font-weight:600}
-  main{max-width:1200px;margin:auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;transition:border-color .15s,transform .15s}
-  .card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-2px);outline:none}
-  .card .img{aspect-ratio:4/3;background:radial-gradient(circle at 50% 60%,#232a33,#13171c);display:grid;place-items:center}
-  .card img{width:100%;height:100%;object-fit:contain;padding:12px}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+  h1,h2,h3,.bebas{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+  em.accent{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--gold);font-weight:400}
+
+  /* Hero com vídeo */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,9,.15) 0%,rgba(9,9,9,.55) 55%,#090909 100%)}
+  .hero .in{position:relative;z-index:1;max-width:1200px;width:100%;margin:auto;padding:0 20px 64px}
+  .eyebrow{color:var(--gold);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+  .hero h1{font-size:clamp(52px,10vw,120px);line-height:.9;margin:10px 0 14px}
+  .hero p{color:#ddd6c8;max-width:560px;font-size:18px}
+  .btn{display:inline-block;margin-top:26px;background:var(--grad);color:#0b0b0b;font-weight:600;text-decoration:none;padding:14px 28px;border-radius:var(--r);letter-spacing:.04em;text-transform:uppercase;font-size:14px}
+  .btn.ghost{background:none;border:1px solid var(--gold);color:var(--gold);margin-left:10px}
+  .sound{position:absolute;z-index:2;right:20px;bottom:24px;background:rgba(0,0,0,.55);color:#fff;border:1px solid #fff4;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
+
+  section{max-width:1200px;margin:auto;padding:64px 20px 0}
+  .sec-title{font-size:clamp(36px,6vw,64px);line-height:1}
+  .sec-title+p{color:var(--muted);margin-top:6px}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:5;padding:14px 0;margin-top:18px}
+  .filters button{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:var(--r);padding:9px 18px;font:inherit;font-size:13px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+  .filters button[aria-pressed=true]{background:var(--grad);color:#0b0b0b;border-color:transparent;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;transition:border-color .2s,transform .2s}
+  .card:hover,.card:focus-visible{border-color:var(--gold);transform:translateY(-3px);outline:none}
+  .card .img{aspect-ratio:4/3;background:radial-gradient(circle at 50% 65%,#2a2416,#121212 70%);display:grid;place-items:center;position:relative}
+  .card img{width:100%;height:100%;object-fit:contain;padding:14px}
+  .vtag{position:absolute;top:10px;left:10px;background:var(--grad);color:#0b0b0b;font-size:11px;font-weight:600;padding:3px 8px;border-radius:2px;text-transform:uppercase;letter-spacing:.05em}
   .card .info{padding:14px 16px 16px}
-  .tag{font-size:12px;color:var(--muted)}
-  .card h2{font-size:20px;margin:2px 0 10px}
+  .tag{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.12em}
+  .card h3{font-size:30px;line-height:1;margin:4px 0 12px}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .stat{background:#0f1216;border-radius:8px;padding:6px 8px}
-  .stat b{display:block;font-size:16px}
+  .stat{border-left:2px solid var(--gold);padding:2px 8px}
+  .stat b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:24px;line-height:1}
   .stat span{font-size:11px;color:var(--muted)}
-  dialog{border:none;padding:0;background:var(--card);color:var(--text);border-radius:var(--r);width:min(980px,94vw);max-height:92vh}
-  dialog::backdrop{background:rgba(0,0,0,.75)}
+
+  .videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:22px}
+  .videos figure{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .videos video{width:100%;aspect-ratio:16/9;background:#000;display:block}
+  .videos figcaption{padding:10px 14px;font-size:14px;color:var(--muted)}
+
+  dialog{border:1px solid var(--line);padding:0;background:var(--card);color:var(--text);border-radius:var(--r);width:min(1020px,94vw);max-height:92vh}
+  dialog::backdrop{background:rgba(0,0,0,.8)}
   .modal{display:grid;grid-template-columns:1.1fr 1fr}
-  @media(max-width:760px){.modal{grid-template-columns:1fr}}
-  .gal{background:#0f1216;padding:16px}
+  @media(max-width:760px){.modal{grid-template-columns:1fr}.btn.ghost{margin-left:0}}
+  .gal{background:#0e0e0e;padding:16px}
   .gal .main{aspect-ratio:4/3;display:grid;place-items:center}
-  .gal .main img{max-width:100%;max-height:100%;object-fit:contain}
-  .thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:10px}
-  .thumbs button{flex:0 0 60px;height:60px;border:2px solid transparent;border-radius:8px;background:#1b2027;padding:2px;cursor:pointer}
-  .thumbs button[aria-current=true]{border-color:var(--accent)}
-  .thumbs img{width:100%;height:100%;object-fit:contain}
-  .det{padding:24px;overflow-y:auto;max-height:92vh}
-  .det h2{font-size:30px;margin:2px 0 6px}
-  .det p{color:var(--muted);margin:12px 0}
-  .det ul{padding-left:18px;columns:2;column-gap:20px;font-size:14px}
+  .gal .main img,.gal .main video{max-width:100%;max-height:100%;object-fit:contain}
+  .thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+  .thumbs button{flex:0 0 62px;height:62px;border:2px solid transparent;border-radius:2px;background:#1b1b1b;padding:2px;cursor:pointer;position:relative;color:#fff}
+  .thumbs button[aria-current=true]{border-color:var(--gold)}
+  .thumbs img,.thumbs video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .thumbs .play::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:18px;text-shadow:0 0 6px #000}
+  .det{padding:26px;overflow-y:auto;max-height:92vh}
+  .det h2{font-size:52px;line-height:1;margin:4px 0 14px}
+  .det p{color:var(--muted);margin:16px 0}
+  .det ul{padding-left:18px;columns:2;column-gap:22px;font-size:14px}
   @media(max-width:520px){.det ul{columns:1}}
-  .det li{margin-bottom:4px;break-inside:avoid}
-  .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:none;background:#000a;color:#fff;font-size:20px;cursor:pointer}
-  .badge{display:inline-block;background:#2fe0a01a;color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-left:6px}
-  a.manual{display:inline-block;margin-top:16px;color:var(--accent)}
-  footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 40px}
+  .det li{margin-bottom:5px;break-inside:avoid}
+  .det li::marker{color:var(--gold)}
+  .close{position:absolute;z-index:3;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:none;background:#000b;color:#fff;font-size:22px;cursor:pointer}
+  .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:2px;padding:2px 10px;font-size:12px;margin-bottom:4px}
+  a.manual{display:inline-block;margin-top:18px;color:var(--gold)}
+  footer{max-width:1200px;margin:72px auto 0;padding:24px 20px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+  @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
-<header>
-  <small>Mobilidade elétrica</small>
-  <h1>Catálogo de motos elétricas</h1>
-  <p>Scooters, bikes, triciclos e ciclomotores da linha MotoChefe. Toque em um modelo para ver fotos e especificações.</p>
+
+<header class="hero">
+  <video id="hero-video" src="videos/geral/comercial.mp4" poster="imagens/sofia/principal.webp" autoplay muted loop playsinline></video>
+  <div class="in">
+    <span class="eyebrow">Mobilidade elétrica</span>
+    <h1>Catálogo de<br>motos elétricas</h1>
+    <p>Scooters, bikes, triciclos e ciclomotores da linha MotoChefe — <em class="accent">sem CNH, sem combustível, com estilo.</em></p>
+    <a class="btn" href="#modelos">Ver modelos</a><a class="btn ghost" href="#videos">Assistir vídeos</a>
+  </div>
+  <button class="sound" id="sound" aria-pressed="false">🔇 Ativar som</button>
 </header>
-<nav class="filters" id="filters" aria-label="Filtrar modelos"></nav>
-<main id="grid"></main>
-<footer>Imagens e especificações: motochefebrasil.com.br · Catálogo de apresentação.</footer>
+
+<section id="modelos">
+  <h2 class="sec-title">Nossos <em class="accent">modelos</em></h2>
+  <p>Toque em um modelo para ver fotos, vídeos e especificações.</p>
+  <nav class="filters" id="filters" aria-label="Filtrar modelos"></nav>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="videos">
+  <h2 class="sec-title">Em <em class="accent">movimento</em></h2>
+  <p>Vídeos da linha MotoChefe.</p>
+  <div class="videos" id="video-list"></div>
+</section>
+
+<footer>
+  Catálogo independente de apresentação — não é o site oficial da MotoChefe. Imagens, vídeos e especificações: motochefebrasil.com.br.
+</footer>
 
 <dialog id="dlg" aria-labelledby="dlg-title">
   <div style="position:relative">
     <button class="close" aria-label="Fechar" onclick="dlg.close()">×</button>
     <div class="modal">
-      <div class="gal"><div class="main"><img id="dlg-img" alt=""></div><div class="thumbs" id="dlg-thumbs"></div></div>
+      <div class="gal"><div class="main" id="dlg-main"></div><div class="thumbs" id="dlg-thumbs"></div></div>
       <div class="det">
         <span class="tag" id="dlg-tag"></span>
         <h2 id="dlg-title"></h2>
@@ -78,11 +127,30 @@
 </dialog>
 
 <script>
+const VIDEOS_MODELO={
+  "big-tri":["farol","cestinha","banco-duplo","bau","bagagem-traseira","painel"].map(n=>`videos/big-tri/${n}.mov`),
+  "giga":["liga-com-nfc","bateria-removivel","porta-trecos"].map(n=>`videos/giga/${n}.mov`),
+  "mc20-mini":["painel","farol-led","traseira"].map(n=>`videos/mc20-mini/${n}.mov`),
+  "roma":["video-1","video-2"].map(n=>`videos/roma/${n}.mp4`)
+};
+const VIDEOS_GERAIS=[
+  ["videos/geral/comercial.mp4","Comercial MotoChefe"],
+  ["videos/geral/video-mc.mp4","MotoChefe"],
+  ["videos/geral/palmeiras.mp4","MotoChefe & Palmeiras"],
+  ["videos/geral/franqueado.mp4","Seja franqueado"]
+];
 const grid=document.getElementById('grid'),filters=document.getElementById('filters'),dlg=document.getElementById('dlg');
 let motos=[],base='';
-const label=m=>m.tipo==='Scooter'||m.tipo==='Triciclo'?`${m.tipo} · ${m.categoria}`:`${m.tipo} · ${m.categoria}`;
+const label=m=>`${m.tipo} · ${m.categoria}`;
 const stats=m=>`<div class="stat"><b>${m.velocidade_kmh}</b><span>km/h</span></div><div class="stat"><b>${m.potencia_w}</b><span>watts</span></div><div class="stat"><b>${m.autonomia_km}</b><span>km autonomia</span></div>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// som do vídeo do topo
+const hv=document.getElementById('hero-video'),sb=document.getElementById('sound');
+sb.onclick=()=>{hv.muted=!hv.muted;sb.setAttribute('aria-pressed',!hv.muted);sb.textContent=hv.muted?'🔇 Ativar som':'🔊 Som ligado'};
+
+document.getElementById('video-list').innerHTML=VIDEOS_GERAIS.map(([src,t])=>
+  `<figure><video src="${src}" controls preload="metadata" playsinline></video><figcaption>${esc(t)}</figcaption></figure>`).join('');
 
 fetch('motos.json').then(r=>r.json()).then(d=>{
   motos=d.motos;base=d.base_imagens;
@@ -96,24 +164,30 @@ fetch('motos.json').then(r=>r.json()).then(d=>{
 function render(f){
   const list=motos.filter(m=>f==='Todos'||m.tipo===f||m.categoria===f);
   grid.innerHTML=list.map(m=>`<button class="card" data-slug="${m.slug}">
-    <div class="img"><img src="${m.fotos[0]}" alt="${esc(m.nome)}" loading="lazy"></div>
-    <div class="info"><span class="tag">${esc(label(m))}</span><h2>${esc(m.nome)}</h2><div class="stats">${stats(m)}</div></div></button>`).join('');
+    <div class="img"><img src="${m.fotos[0]}" alt="${esc(m.nome)}" loading="lazy">${VIDEOS_MODELO[m.slug]?'<span class="vtag">▶ Vídeos</span>':''}</div>
+    <div class="info"><span class="tag">${esc(label(m))}</span><h3>${esc(m.nome)}</h3><div class="stats">${stats(m)}</div></div></button>`).join('');
 }
 grid.onclick=e=>{const c=e.target.closest('.card');if(c)open(motos.find(m=>m.slug===c.dataset.slug))};
 
 function open(m){
   document.getElementById('dlg-tag').textContent=label(m);
-  document.getElementById('dlg-title').innerHTML=esc(m.nome)+(m.destaque?`<span class="badge">${esc(m.destaque)}</span>`:'');
+  document.getElementById('dlg-title').innerHTML=(m.destaque?`<span class="badge">${esc(m.destaque)}</span><br>`:'')+esc(m.nome);
   document.getElementById('dlg-stats').innerHTML=stats(m);
   document.getElementById('dlg-desc').textContent=[m.resumo,m.descricao].filter(Boolean).join(' ');
   document.getElementById('dlg-specs').innerHTML=m.especificacoes.map(s=>`<li>${esc(s)}</li>`).join('');
   const man=document.getElementById('dlg-manual');man.href=base+m.manual;man.hidden=!m.manual;
-  const img=document.getElementById('dlg-img'),th=document.getElementById('dlg-thumbs');
-  const show=i=>{img.src=m.fotos[i];img.alt=m.nome;th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',i===j))};
-  th.innerHTML=m.fotos.map((f,i)=>`<button aria-label="Foto ${i+1}"><img src="${f}" alt="" loading="lazy"></button>`).join('');
+  const media=[...m.fotos.map(src=>({t:'img',src})),...(VIDEOS_MODELO[m.slug]||[]).map(src=>({t:'video',src}))];
+  const main=document.getElementById('dlg-main'),th=document.getElementById('dlg-thumbs');
+  const show=i=>{const x=media[i];
+    main.innerHTML=x.t==='img'?`<img src="${x.src}" alt="${esc(m.nome)}">`:`<video src="${x.src}" autoplay muted loop playsinline controls></video>`;
+    th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',i===j))};
+  th.innerHTML=media.map((x,i)=>x.t==='img'
+    ?`<button aria-label="Foto ${i+1}"><img src="${x.src}" alt="" loading="lazy"></button>`
+    :`<button class="play" aria-label="Vídeo"><video src="${x.src}#t=0.5" muted preload="metadata"></video></button>`).join('');
   th.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i));
   show(0);dlg.showModal();
 }
+dlg.addEventListener('close',()=>{document.getElementById('dlg-main').innerHTML=''});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 </script>
 </body>
