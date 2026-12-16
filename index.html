@@ -14,22 +14,35 @@
   body{background:var(--bg);color:var(--text);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
   h1,h2,h3,.bebas{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
   em.accent{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--gold);font-weight:400}
+  video.ambient{object-fit:cover;display:block;background:#000;pointer-events:none}
 
-  /* Hero com vídeo */
-  .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
-  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,9,.15) 0%,rgba(9,9,9,.55) 55%,#090909 100%)}
-  .hero .in{position:relative;z-index:1;max-width:1200px;width:100%;margin:auto;padding:0 20px 64px}
+  /* Topo: vídeo de fundo */
+  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero video{position:absolute;inset:0;width:100%;height:100%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,9,.2) 0%,rgba(9,9,9,.55) 55%,#090909 100%)}
+  .hero .in{position:relative;z-index:1;max-width:1200px;width:100%;margin:auto;padding:0 20px 72px}
   .eyebrow{color:var(--gold);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
   .hero h1{font-size:clamp(52px,10vw,120px);line-height:.9;margin:10px 0 14px}
   .hero p{color:#ddd6c8;max-width:560px;font-size:18px}
   .btn{display:inline-block;margin-top:26px;background:var(--grad);color:#0b0b0b;font-weight:600;text-decoration:none;padding:14px 28px;border-radius:var(--r);letter-spacing:.04em;text-transform:uppercase;font-size:14px}
-  .btn.ghost{background:none;border:1px solid var(--gold);color:var(--gold);margin-left:10px}
-  .sound{position:absolute;z-index:2;right:20px;bottom:24px;background:rgba(0,0,0,.55);color:#fff;border:1px solid #fff4;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
 
-  section{max-width:1200px;margin:auto;padding:64px 20px 0}
+  section{max-width:1200px;margin:auto;padding:72px 20px 0}
   .sec-title{font-size:clamp(36px,6vw,64px);line-height:1}
   .sec-title+p{color:var(--muted);margin-top:6px}
+
+  /* Blocos vídeo + texto (como no site) */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .split.rev .media{order:2}
+  .split .media video{width:100%}
+  .split .media.tall video{aspect-ratio:9/16;max-height:86vh;margin:auto}
+  .split .media.square video{aspect-ratio:1/1}
+  .split h2{font-size:clamp(40px,5.5vw,72px);line-height:.95;margin:10px 0 18px}
+  .split p{color:var(--muted);font-size:17px;max-width:520px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .pills span{border:1px solid var(--line);padding:6px 12px;font-size:13px;border-radius:2px}
+  .bignum{font-family:"Bebas Neue",sans-serif;color:var(--gold);font-size:22px;letter-spacing:.2em}
+  .franq video{width:100%;aspect-ratio:9/16;max-height:80vh;background:#000;display:block;margin:auto}
+  @media(max-width:820px){.split{grid-template-columns:1fr;gap:24px}.split.rev .media{order:0}}
 
   .filters{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:5;padding:14px 0;margin-top:18px}
   .filters button{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:var(--r);padding:9px 18px;font:inherit;font-size:13px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
@@ -48,50 +61,63 @@
   .stat b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:24px;line-height:1}
   .stat span{font-size:11px;color:var(--muted)}
 
-  .videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:22px;align-items:start}
-  .videos figure{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-  .videos figure.wide{grid-column:1/-1}
-  .videos video{width:100%;max-height:75vh;background:#000;display:block;object-fit:contain}
-  .videos figcaption{padding:10px 14px;font-size:14px;color:var(--muted)}
-
-  dialog{border:1px solid var(--line);padding:0;background:var(--card);color:var(--text);border-radius:var(--r);width:min(1020px,94vw);max-height:92vh}
-  dialog::backdrop{background:rgba(0,0,0,.8)}
+  dialog{border:1px solid var(--line);padding:0;background:var(--card);color:var(--text);border-radius:var(--r);width:min(1080px,95vw);max-height:94vh;overflow-y:auto}
+  dialog::backdrop{background:rgba(0,0,0,.85)}
   .modal{display:grid;grid-template-columns:1.1fr 1fr}
-  @media(max-width:760px){.modal{grid-template-columns:1fr}.btn.ghost{margin-left:0}}
+  @media(max-width:760px){.modal{grid-template-columns:1fr}}
   .gal{background:#0e0e0e;padding:16px}
   .gal .main{aspect-ratio:4/3;display:grid;place-items:center}
-  .gal .main img,.gal .main video{max-width:100%;max-height:100%;object-fit:contain}
+  .gal .main img{max-width:100%;max-height:100%;object-fit:contain}
   .thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
-  .thumbs button{flex:0 0 62px;height:62px;border:2px solid transparent;border-radius:2px;background:#1b1b1b;padding:2px;cursor:pointer;position:relative;color:#fff}
+  .thumbs button{flex:0 0 62px;height:62px;border:2px solid transparent;border-radius:2px;background:#1b1b1b;padding:2px;cursor:pointer}
   .thumbs button[aria-current=true]{border-color:var(--gold)}
-  .thumbs img,.thumbs video{width:100%;height:100%;object-fit:cover;pointer-events:none}
-  .thumbs .play::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:18px;text-shadow:0 0 6px #000}
-  .det{padding:26px;overflow-y:auto;max-height:92vh}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+  .det{padding:26px}
   .det h2{font-size:52px;line-height:1;margin:4px 0 14px}
   .det p{color:var(--muted);margin:16px 0}
   .det ul{padding-left:18px;columns:2;column-gap:22px;font-size:14px}
   @media(max-width:520px){.det ul{columns:1}}
   .det li{margin-bottom:5px;break-inside:avoid}
   .det li::marker{color:var(--gold)}
-  .close{position:absolute;z-index:3;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:none;background:#000b;color:#fff;font-size:22px;cursor:pointer}
+  .close{position:sticky;float:right;z-index:3;top:10px;margin:10px 10px -48px 0;width:38px;height:38px;border-radius:50%;border:none;background:#000b;color:#fff;font-size:22px;cursor:pointer}
   .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:2px;padding:2px 10px;font-size:12px;margin-bottom:4px}
   a.manual{display:inline-block;margin-top:18px;color:var(--gold)}
-  footer{max-width:1200px;margin:72px auto 0;padding:24px 20px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+  /* Destaques em vídeo dentro do modelo */
+  .feats{border-top:1px solid var(--line);padding:8px 26px 30px}
+  .feats>h3{font-size:34px;margin:22px 0 4px}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:24px}
+  .feat:nth-child(odd of .feat) .media{order:2}
+  .feat video{width:100%;aspect-ratio:1/1}
+  .feat h4{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:32px;line-height:1;margin-bottom:10px}
+  .feat p{color:var(--muted)}
+  @media(max-width:640px){.feat{grid-template-columns:1fr;gap:12px}.feat .media{order:0!important}}
+  footer{max-width:1200px;margin:80px auto 0;padding:24px 20px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
   @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <video id="hero-video" src="videos/geral/comercial.mp4" poster="imagens/sofia/principal.webp" autoplay muted loop playsinline></video>
+  <video class="ambient" src="videos/geral/comercial.mp4" poster="imagens/sofia/principal.webp" autoplay muted loop playsinline></video>
   <div class="in">
     <span class="eyebrow">Mobilidade elétrica</span>
     <h1>Catálogo de<br>motos elétricas</h1>
     <p>Scooters, bikes, triciclos e ciclomotores da linha MotoChefe — <em class="accent">sem CNH, sem combustível, com estilo.</em></p>
-    <a class="btn" href="#modelos">Ver modelos</a><a class="btn ghost" href="#videos">Assistir vídeos</a>
+    <a class="btn" href="#modelos">Conheça os modelos →</a>
   </div>
-  <button class="sound" id="sound" aria-pressed="false">🔇 Ativar som</button>
 </header>
+
+<section>
+  <div class="split">
+    <div class="media tall"><video class="ambient" src="videos/geral/video-mc.mp4" autoplay muted loop playsinline></video></div>
+    <div>
+      <span class="bignum">MOTOCHEFE 01</span>
+      <h2>Desde 2019 na <em class="accent">mobilidade elétrica</em> no Brasil</h2>
+      <p>Pioneira na venda de scooters elétricas no país, com montadora nacional, tecnologia própria e uma rede de lojas em todo o Brasil.</p>
+      <div class="pills"><span>Pioneirismo</span><span>Montadora nacional</span><span>Tecnologia avançada</span><span>Escala nacional</span><span>Confiança</span></div>
+    </div>
+  </div>
+</section>
 
 <section id="modelos">
   <h2 class="sec-title">Nossos <em class="accent">modelos</em></h2>
@@ -100,10 +126,26 @@
   <div class="grid" id="grid"></div>
 </section>
 
-<section id="videos">
-  <h2 class="sec-title">Em <em class="accent">movimento</em></h2>
-  <p>Vídeos da linha MotoChefe.</p>
-  <div class="videos" id="video-list"></div>
+<section>
+  <div class="split rev">
+    <div class="media square"><video class="ambient" src="videos/geral/palmeiras.mp4" autoplay muted loop playsinline></video></div>
+    <div>
+      <span class="eyebrow">Parceria</span>
+      <h2>Acelerando junto com o <em class="accent">Palmeiras</em></h2>
+      <p>Uma parceria que conecta tradição, paixão nacional e o futuro da mobilidade elétrica.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="split franq">
+    <div><video src="videos/geral/franqueado.mp4" controls preload="metadata" playsinline poster="imagens/r10-signature/principal.webp"></video></div>
+    <div>
+      <span class="eyebrow">Rede MotoChefe</span>
+      <h2>Seja um <em class="accent">franqueado</em></h2>
+      <p>Conheça o modelo de negócio da rede que mais cresce em mobilidade elétrica leve no Brasil.</p>
+    </div>
+  </div>
 </section>
 
 <footer>
@@ -111,47 +153,48 @@
 </footer>
 
 <dialog id="dlg" aria-labelledby="dlg-title">
-  <div style="position:relative">
-    <button class="close" aria-label="Fechar" onclick="dlg.close()">×</button>
-    <div class="modal">
-      <div class="gal"><div class="main" id="dlg-main"></div><div class="thumbs" id="dlg-thumbs"></div></div>
-      <div class="det">
-        <span class="tag" id="dlg-tag"></span>
-        <h2 id="dlg-title"></h2>
-        <div class="stats" id="dlg-stats"></div>
-        <p id="dlg-desc"></p>
-        <ul id="dlg-specs"></ul>
-        <a class="manual" id="dlg-manual" target="_blank" rel="noopener">Baixar manual (PDF)</a>
-      </div>
+  <button class="close" aria-label="Fechar" onclick="dlg.close()">×</button>
+  <div class="modal">
+    <div class="gal"><div class="main" id="dlg-main"></div><div class="thumbs" id="dlg-thumbs"></div></div>
+    <div class="det">
+      <span class="tag" id="dlg-tag"></span>
+      <h2 id="dlg-title"></h2>
+      <div class="stats" id="dlg-stats"></div>
+      <p id="dlg-desc"></p>
+      <ul id="dlg-specs"></ul>
+      <a class="manual" id="dlg-manual" target="_blank" rel="noopener">Baixar manual (PDF)</a>
     </div>
   </div>
+  <div class="feats" id="dlg-feats"></div>
 </dialog>
 
 <script>
-const VIDEOS_MODELO={
-  "big-tri":["farol","cestinha","banco-duplo","bau","bagagem-traseira","painel"].map(n=>`videos/big-tri/${n}.mov`),
-  "giga":["liga-com-nfc","bateria-removivel","porta-trecos"].map(n=>`videos/giga/${n}.mov`),
-  "mc20-mini":["painel","farol-led","traseira"].map(n=>`videos/mc20-mini/${n}.mov`),
-  "roma":["video-1","video-2"].map(n=>`videos/roma/${n}.mp4`)
+// Clipes de destaque de cada modelo, com os títulos e textos usados no site
+const DESTAQUES={
+  "giga":[
+    ["videos/giga/liga-com-nfc.mov","Tecnologia e design","Basta aproximar a pulseira NFC e a scooter desperta em silêncio, pronta para rodar. O painel digital futurista acende como um cockpit."],
+    ["videos/giga/bateria-removivel.mov","Bateria removível — energia que vai com você","Bateria de lítio 60V 24Ah removível com alça: carregue em casa, no trabalho ou numa pausa. Até 70 km de autonomia e recarga em 6 a 8 horas em qualquer tomada bivolt."],
+    ["videos/giga/porta-trecos.mov","Porta-objetos — praticidade no dia a dia","Compartimento sob o assento para carteira, óculos, celular ou o carregador da bateria, com acesso fácil pelo banco articulado."]],
+  "big-tri":[
+    ["videos/big-tri/farol.mov","Farol em LED","O farol redondo com assinatura luminosa garante ótima visibilidade e reforça o charme clássico da Big Tri."],
+    ["videos/big-tri/cestinha.mov","Cesta frontal reforçada","Feita em metal, com espaço para pequenas compras, bolsas e objetos do dia a dia."],
+    ["videos/big-tri/banco-duplo.mov","Conforto que vai com você","Assento duplo acolchoado, largo e com encosto firme para pilotar relaxado, seja passeando ou no trânsito."],
+    ["videos/big-tri/bau.mov","Um segredo sob o assento","Baú discreto e espaçoso debaixo do banco para guardar documentos e pequenos objetos com segurança."],
+    ["videos/big-tri/bagagem-traseira.mov","Liberdade para levar mais","Porta-bagagens traseiro robusto para volumes maiores ou para instalar um baú extra."],
+    ["videos/big-tri/painel.mov","O cérebro da viagem","Painel digital de interface limpa e moderna, com as informações essenciais à vista."]],
+  "mc20-mini":[
+    ["videos/mc20-mini/painel.mov","Toque que dá partida","A tecnologia NFC liga e desliga a MC20 Mini só de aproximar o cartão."],
+    ["videos/mc20-mini/farol-led.mov","Olhar moderno","Farol de LED com 3 níveis e setas embutidas: segurança e estilo na frente da scooter."],
+    ["videos/mc20-mini/traseira.mov","Conforto em cada curva","Banco duplo acolchoado com encosto e suspensão traseira dupla para uma pilotagem estável e macia."]],
+  "roma":[
+    ["videos/roma/video-2.mp4","Elegância que atravessa gerações","Um tributo às scooters italianas clássicas: curvas suaves, faróis arredondados e acabamento impecável."],
+    ["videos/roma/video-1.mp4","Energia sob medida","Bateria de lítio removível 72V 25Ah, recarregável em qualquer tomada bivolt em 4 a 6 horas."]]
 };
-const VIDEOS_GERAIS=[
-  ["videos/geral/comercial.mp4","Comercial MotoChefe"],
-  ["videos/geral/video-mc.mp4","MotoChefe"],
-  ["videos/geral/palmeiras.mp4","MotoChefe & Palmeiras"],
-  ["videos/geral/franqueado.mp4","Seja franqueado"]
-];
 const grid=document.getElementById('grid'),filters=document.getElementById('filters'),dlg=document.getElementById('dlg');
 let motos=[],base='';
 const label=m=>`${m.tipo} · ${m.categoria}`;
 const stats=m=>`<div class="stat"><b>${m.velocidade_kmh}</b><span>km/h</span></div><div class="stat"><b>${m.potencia_w}</b><span>watts</span></div><div class="stat"><b>${m.autonomia_km}</b><span>km autonomia</span></div>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-// som do vídeo do topo
-const hv=document.getElementById('hero-video'),sb=document.getElementById('sound');
-sb.onclick=()=>{hv.muted=!hv.muted;sb.setAttribute('aria-pressed',!hv.muted);sb.textContent=hv.muted?'🔇 Ativar som':'🔊 Som ligado'};
-
-document.getElementById('video-list').innerHTML=VIDEOS_GERAIS.map(([src,t],i)=>
-  `<figure${i===0?' class="wide"':''}><video src="${src}" controls preload="metadata" playsinline></video><figcaption>${esc(t)}</figcaption></figure>`).join('');
 
 fetch('motos.json').then(r=>r.json()).then(d=>{
   motos=d.motos;base=d.base_imagens;
@@ -165,7 +208,7 @@ fetch('motos.json').then(r=>r.json()).then(d=>{
 function render(f){
   const list=motos.filter(m=>f==='Todos'||m.tipo===f||m.categoria===f);
   grid.innerHTML=list.map(m=>`<button class="card" data-slug="${m.slug}">
-    <div class="img"><img src="${m.fotos[0]}" alt="${esc(m.nome)}" loading="lazy">${VIDEOS_MODELO[m.slug]?'<span class="vtag">▶ Vídeos</span>':''}</div>
+    <div class="img"><img src="${m.fotos[0]}" alt="${esc(m.nome)}" loading="lazy">${DESTAQUES[m.slug]?'<span class="vtag">▶ Vídeos</span>':''}</div>
     <div class="info"><span class="tag">${esc(label(m))}</span><h3>${esc(m.nome)}</h3><div class="stats">${stats(m)}</div></div></button>`).join('');
 }
 grid.onclick=e=>{const c=e.target.closest('.card');if(c)open(motos.find(m=>m.slug===c.dataset.slug))};
@@ -177,18 +220,19 @@ function open(m){
   document.getElementById('dlg-desc').textContent=[m.resumo,m.descricao].filter(Boolean).join(' ');
   document.getElementById('dlg-specs').innerHTML=m.especificacoes.map(s=>`<li>${esc(s)}</li>`).join('');
   const man=document.getElementById('dlg-manual');man.href=base+m.manual;man.hidden=!m.manual;
-  const media=[...m.fotos.map(src=>({t:'img',src})),...(VIDEOS_MODELO[m.slug]||[]).map(src=>({t:'video',src}))];
   const main=document.getElementById('dlg-main'),th=document.getElementById('dlg-thumbs');
-  const show=i=>{const x=media[i];
-    main.innerHTML=x.t==='img'?`<img src="${x.src}" alt="${esc(m.nome)}">`:`<video src="${x.src}" autoplay muted loop playsinline controls></video>`;
+  const show=i=>{main.innerHTML=`<img src="${m.fotos[i]}" alt="${esc(m.nome)}">`;
     th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',i===j))};
-  th.innerHTML=media.map((x,i)=>x.t==='img'
-    ?`<button aria-label="Foto ${i+1}"><img src="${x.src}" alt="" loading="lazy"></button>`
-    :`<button class="play" aria-label="Vídeo"><video src="${x.src}#t=0.5" muted preload="metadata"></video></button>`).join('');
+  th.innerHTML=m.fotos.map((f,i)=>`<button aria-label="Foto ${i+1}"><img src="${f}" alt="" loading="lazy"></button>`).join('');
   th.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i));
-  show(0);dlg.showModal();
+  show(0);
+  const ds=DESTAQUES[m.slug]||[];
+  document.getElementById('dlg-feats').innerHTML=ds.length?`<h3>Detalhes que <em class="accent">fazem a diferença</em></h3>`+ds.map(([src,t,p])=>
+    `<div class="feat"><div class="media"><video class="ambient" src="${src}" autoplay muted loop playsinline></video></div><div><h4>${esc(t)}</h4><p>${esc(p)}</p></div></div>`).join(''):'';
+  document.getElementById('dlg-feats').hidden=!ds.length;
+  dlg.showModal();dlg.scrollTop=0;
 }
-dlg.addEventListener('close',()=>{document.getElementById('dlg-main').innerHTML=''});
+dlg.addEventListener('close',()=>{document.getElementById('dlg-feats').innerHTML=''});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 </script>
 </body>
