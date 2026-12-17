@@ -76,12 +76,12 @@ header nav a:hover{color:var(--go)}
 .road-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#4b5157 transparent}
 .road-in{position:relative;min-width:820px;max-width:1280px;margin:0 auto;padding:56px 32px 18px}
 .lanes{display:grid;grid-template-columns:170px minmax(0,1fr);position:relative}
-.lane{display:contents}
+.lanerow{display:contents}
 .lane-lab{display:flex;flex-direction:column;justify-content:center;padding-right:18px;border-top:1px solid #2f3439;height:104px}
 .lane-lab b{font-stretch:125%;font-weight:800;font-size:34px;line-height:1}
 .lane-lab span{font-size:13px;color:#a9b0b6;margin-top:4px}
 .lane-road{position:relative;height:104px;border-top:2px dashed rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%)}
-.lane:first-child .lane-lab,.lane:first-child .lane-road{border-top-color:transparent}
+.lanerow:first-child .lane-lab,.lanerow:first-child .lane-road{border-top-color:transparent}
 .lane-road .charge{position:absolute;left:0;bottom:22px;height:5px;width:0;border-radius:0 3px 3px 0;background:linear-gradient(90deg,rgba(244,194,31,0),var(--lane));box-shadow:0 0 18px rgba(244,194,31,.45);transition:width 1s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
 .go .lane-road .charge{width:calc(var(--p)*100%)}
 .convoy{position:absolute;bottom:14px;right:calc(100% - var(--p)*100%);display:flex;flex-direction:row-reverse;align-items:flex-end;transform:translateX(-70vw);opacity:0}
@@ -93,9 +93,9 @@ header nav a:hover{color:var(--go)}
 .car .nm{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);background:#fff;color:var(--asphalt);font-size:12px;font-weight:700;padding:4px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 .car:hover .nm,.car:focus-visible .nm{opacity:1}
 .lane-lab .st{align-self:flex-start;margin-top:8px;font-size:12px;font-weight:700;white-space:nowrap;padding:3px 9px;border-radius:999px;background:rgba(31,122,92,.3);color:#7fe0b8}
-.lane.short .car{filter:grayscale(1) brightness(.6);opacity:.45}
-.lane.short .charge{background:linear-gradient(90deg,rgba(150,158,165,0),#6c7278);box-shadow:none}
-.lane.short .st{background:rgba(255,255,255,.08);color:#a9b0b6}
+.lanerow.short .car{filter:grayscale(1) brightness(.6);opacity:.45}
+.lanerow.short .charge{background:linear-gradient(90deg,rgba(150,158,165,0),#6c7278);box-shadow:none}
+.lanerow.short .st{background:rgba(255,255,255,.08);color:#a9b0b6}
 .axis{position:relative;height:30px;margin-left:170px;border-top:1px solid #3a4046}
 .tick{position:absolute;top:8px;transform:translateX(-50%);font-size:12px;color:#8d949a;font-variant-numeric:tabular-nums;white-space:nowrap}
 .marker{position:absolute;top:-40px;bottom:0;left:calc(170px + (100% - 170px)*var(--m));width:0;border-left:2px dashed var(--lane);z-index:4;pointer-events:none;transition:left .2s ease}
@@ -706,7 +706,7 @@ function buildRoad(){
   RMAX=Math.max(80,Math.ceil(Math.max(...M.map(m=>m.autonomia_km))/10)*10);
   const groups={};pool.forEach(m=>(groups[m.autonomia_km]??=[]).push(m));
   const lanes=Object.keys(groups).map(Number).sort((a,b)=>a-b).map((a,i)=>{const ms=groups[a];
-    return `<div class="lane" data-a="${a}" style="--p:${a/RMAX};--d:${i}"><div class="lane-lab"><b>${a} km</b><span>${ms.length} ${ms.length>1?'modelos':'modelo'}</span><span class="st"></span></div>
+    return `<div class="lanerow" data-a="${a}" style="--p:${a/RMAX};--d:${i}"><div class="lane-lab"><b>${a} km</b><span>${ms.length} ${ms.length>1?'modelos':'modelo'}</span><span class="st"></span></div>
     <div class="lane-road"><div class="charge"></div><div class="convoy">${ms.map(m=>`<button class="car" data-open="${m.slug}" aria-label="${esc(m.nome)}, ${a} km de autonomia"><img src="${m.fotos[0]}" alt=""><span class="nm">${esc(m.nome)}</span></button>`).join('')}</div></div></div>`}).join('');
   let ticks='';for(let k=0;k<=RMAX;k+=10)ticks+=`<span class="tick" style="left:${k/RMAX*100}%">${k} km</span>`;
   $('#track').innerHTML=`<div class="lanes">${lanes}<div class="marker"><span></span></div></div><div class="axis">${ticks}</div>`;
@@ -714,7 +714,7 @@ function buildRoad(){
 }
 function ruler(){
   const km=+$('#km').value;$('#km-out').innerHTML=`${km}<small>km</small>`;
-  $$('#track .lane').forEach(l=>{const a=+l.dataset.a,ok=a>=km;l.classList.toggle('short',!ok);
+  $$('#track .lanerow').forEach(l=>{const a=+l.dataset.a,ok=a>=km;l.classList.toggle('short',!ok);
     l.querySelector('.st').textContent=ok?(a===km?'Chega no limite':`Chega, sobram ${a-km} km`):`Faltam ${km-a} km`});
   const mk=$('#track .marker'),m=Math.min(km,RMAX)/RMAX;mk.style.setProperty('--m',m);mk.classList.toggle('flip',m>.82);mk.firstChild.textContent=`Seus ${km} km`;
   const pool=M.filter(x=>!hero.sem||!x.cnh),ok=pool.filter(x=>x.autonomia_km>=km);
