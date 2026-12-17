@@ -79,9 +79,10 @@ header nav a:hover{color:var(--go)}
 .lane-line{position:absolute;left:-56px;right:-56px;bottom:64px;height:4px;background:repeating-linear-gradient(90deg,var(--lane) 0 34px,transparent 34px 60px)}
 .tick{position:absolute;bottom:22px;transform:translateX(-50%);font-size:13px;color:#a9b0b6;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tick::before{content:"";position:absolute;left:50%;bottom:22px;width:1px;height:14px;background:#596067}
-.col{position:absolute;bottom:80px;transform:translateX(-50%);display:flex;flex-wrap:wrap-reverse;justify-content:center;width:112px}
+.col{position:absolute;bottom:80px;transform:translateX(-50%);display:flex;flex-wrap:wrap-reverse;justify-content:center;width:124px}
+.col.wide{width:186px}
 .pin{border:0;background:transparent;padding:0;margin-top:-6px;position:relative;transition:transform .2s,opacity .3s,filter .3s}
-.pin img{width:54px;height:44px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.6))}
+.pin img{width:62px;height:50px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.6))}
 .col .aut{flex-basis:100%;text-align:center}
 .pin:hover,.pin:focus-visible{transform:translateY(-6px) scale(1.3);z-index:3}
 .pin .nm{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#fff;color:var(--asphalt);font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none}
@@ -686,7 +687,7 @@ function ruler(){
   const groups={};pool.forEach(m=>(groups[m.autonomia_km]??=[]).push(m));
   let h='<div class="lane-line"></div>';
   for(let k=min;k<=max;k+=10)h+=`<span class="tick" style="left:${X(k)*100}%">${k} km</span>`;
-  h+=Object.entries(groups).map(([a,ms])=>`<div class="col" style="left:${X(a)*100}%">${ms.map(m=>`<button class="pin ${+a>=km?'':'short'}" data-open="${m.slug}" aria-label="${esc(m.nome)}, ${a} km"><img src="${m.fotos[0]}" alt=""><span class="nm">${esc(m.nome)}</span></button>`).join('')}<span class="aut">${a} km</span></div>`).join('');
+  h+=Object.entries(groups).map(([a,ms])=>`<div class="col ${ms.length>8?'wide':''}" style="left:${X(a)*100}%">${ms.map(m=>`<button class="pin ${+a>=km?'':'short'}" data-open="${m.slug}" aria-label="${esc(m.nome)}, ${a} km"><img src="${m.fotos[0]}" alt=""><span class="nm">${esc(m.nome)}</span></button>`).join('')}<span class="aut">${a} km</span></div>`).join('');
   const pos=X(km);
   h+=`<div class="marker ${pos>.8?'flip':''}" style="left:${pos*100}%"><span>Seus ${km} km</span></div>`;
   $('#track').innerHTML=h;
