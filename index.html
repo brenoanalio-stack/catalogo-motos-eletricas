@@ -7,128 +7,239 @@
 <link rel="icon" href="marca/simbolo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#090909;--card:#141414;--line:#2a2a2a;--text:#f4f1ea;--muted:#a8a296;--gold:#DBB42C;--gold2:#B18D11;--grad:linear-gradient(135deg,#DBB42C,#B18D11);--r:4px}
-  *{box-sizing:border-box;margin:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
-  h1,h2,h3,.bebas{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
-  em.accent{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--gold);font-weight:400}
-  video.ambient{object-fit:cover;display:block;background:#000;pointer-events:none}
+:root{
+  --black:#000;--ink:#161616;--panel:#1d1d1d;--line:#333;--white:#fff;--paper:#f2f2f0;--muted:#9b9b9b;
+  --gold:#DBB42C;--gold-deep:#B18D11;--tb:84px
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.display{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.88;letter-spacing:.005em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+@media(max-width:560px){:root{--tb:68px}.wrap{padding:0 18px}}
 
-  /* Barra com a marca */
-  /* Menu igual ao do site: barra branca, logo preto, itens em Bebas e botão Menu */
-  :root{--tb:84px}
-  .topbar{position:fixed;inset:0 0 auto 0;z-index:30;height:var(--tb);display:flex;align-items:center;gap:24px;padding:0 28px;background:#fff;color:#000;border-bottom:1px solid #e8e8e8}
-  .topbar .logo img{height:46px;width:auto;display:block}
-  .topbar nav{display:flex;gap:clamp(18px,2.6vw,46px);margin-left:auto}
-  .topbar nav a{font-family:"Bebas Neue",sans-serif;font-size:clamp(22px,2vw,32px);color:#000;text-decoration:none;line-height:1;letter-spacing:.01em;white-space:nowrap}
-  .topbar nav a:hover,.drawer a:hover{color:var(--gold2)}
-  .menu-btn{display:flex;align-items:center;gap:18px;background:#fff;color:#000;border:1px solid #cfcfcf;border-radius:999px;padding:16px 36px;font:500 18px "Be Vietnam Pro",sans-serif;cursor:pointer;margin-left:clamp(12px,2vw,40px)}
-  .menu-btn i{display:grid;gap:6px;width:30px}.menu-btn i::before,.menu-btn i::after{content:"";height:1.5px;background:#000}
-  @media(max-width:1280px){.topbar nav{display:none}.menu-btn{margin-left:auto}}
-  @media(max-width:560px){:root{--tb:68px}.topbar{padding:0 16px}.topbar .logo img{height:36px}.menu-btn{padding:11px 22px;font-size:16px}}
-  .drawer{position:fixed;inset:0;z-index:40;background:#fff;color:#000;display:flex;flex-direction:column;padding:0 28px 40px;overflow-y:auto;transform:translateY(-100%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s}
-  .drawer.open{transform:none;visibility:visible;transition:transform .35s ease}
-  .drawer .head{height:var(--tb);display:flex;align-items:center;justify-content:space-between;flex:0 0 auto}
-  .drawer .head img{height:46px}
-  .drawer ul{list-style:none;padding:28px 0 0;margin:0;max-width:1200px}
-  .drawer li a{display:block;font-family:"Bebas Neue",sans-serif;font-size:clamp(40px,6vw,72px);line-height:1.08;color:#000;text-decoration:none}
-  .drawer .extra{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:36px;padding-top:24px;border-top:1px solid #e5e5e5}
-  .drawer .extra a{color:#000;text-decoration:none;font-size:16px}
-  @media(prefers-reduced-motion:reduce){.drawer,.drawer.open{transition:none}}
-  .hero .in{padding-top:calc(var(--tb) + 24px)}
-  section[id]{scroll-margin-top:calc(var(--tb) + 12px)}
-  .hero .brand{height:clamp(56px,9vw,96px);width:auto;display:block;margin:12px 0 6px}
-  .note{font-size:12px;color:#cfc8b8;opacity:.75;margin-top:18px}
+/* ---------- Menu (igual ao site) ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:30;height:var(--tb);display:flex;align-items:center;gap:24px;padding:0 28px;background:#fff;color:#000;border-bottom:1px solid #e6e6e6}
+.topbar .logo img{height:46px;width:auto}
+.topbar nav{display:flex;gap:clamp(18px,2.6vw,46px);margin-left:auto}
+.topbar nav a{font-family:"Bebas Neue",sans-serif;font-size:clamp(22px,2vw,32px);color:#000;text-decoration:none;line-height:1;white-space:nowrap}
+.topbar nav a:hover,.drawer a:hover{color:var(--gold-deep)}
+.menu-btn{display:flex;align-items:center;gap:18px;background:#fff;color:#000;border:1px solid #cfcfcf;border-radius:999px;padding:16px 36px;font-weight:500;font-size:18px;margin-left:clamp(12px,2vw,40px)}
+.menu-btn i{display:grid;gap:6px;width:30px}.menu-btn i::before,.menu-btn i::after{content:"";height:1.5px;background:#000}
+@media(max-width:1280px){.topbar nav{display:none}.menu-btn{margin-left:auto}}
+@media(max-width:560px){.topbar{padding:0 16px}.topbar .logo img{height:36px}.menu-btn{padding:11px 22px;font-size:16px}}
+.drawer{position:fixed;inset:0;z-index:40;background:#fff;color:#000;display:flex;flex-direction:column;padding:0 28px 40px;overflow-y:auto;transform:translateY(-100%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s}
+.drawer.open{transform:none;visibility:visible;transition:transform .35s ease}
+.drawer .head{height:var(--tb);display:flex;align-items:center;justify-content:space-between;flex:0 0 auto}
+.drawer .head img{height:46px}
+.drawer ul{list-style:none;padding:28px 0 0}
+.drawer li a{display:block;font-family:"Bebas Neue",sans-serif;font-size:clamp(40px,6vw,72px);line-height:1.08;color:#000;text-decoration:none}
+.drawer .extra{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:36px;padding-top:24px;border-top:1px solid #e5e5e5}
+.drawer .extra a{color:#000;text-decoration:none}
 
-  /* Topo: vídeo de fundo */
-  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
-  .hero video{position:absolute;inset:0;width:100%;height:100%}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,9,.2) 0%,rgba(9,9,9,.55) 55%,#090909 100%)}
-  .hero .in{position:relative;z-index:1;max-width:1200px;width:100%;margin:auto;padding:0 20px 72px}
-  .eyebrow{color:var(--gold);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
-  .hero h1{font-size:clamp(52px,10vw,120px);line-height:.9;margin:10px 0 14px}
-  .hero p{color:#ddd6c8;max-width:560px;font-size:18px}
-  .btn{display:inline-block;margin-top:26px;background:var(--grad);color:#0b0b0b;font-weight:600;text-decoration:none;padding:14px 28px;border-radius:var(--r);letter-spacing:.04em;text-transform:uppercase;font-size:14px}
+/* ---------- Showroom: o palco ---------- */
+.stage{position:relative;min-height:100svh;padding-top:var(--tb);display:grid;grid-template-rows:1fr auto auto;overflow:hidden;
+  background:radial-gradient(ellipse 60% 45% at 50% 62%,#2b2610 0%,#000 70%)}
+.stage::after{content:"";position:absolute;left:50%;bottom:34%;width:min(70vw,760px);height:40px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.9),transparent 70%);z-index:1;pointer-events:none}
+.ghost{position:absolute;inset:var(--tb) 0 auto 0;display:grid;place-items:center;height:62%;pointer-events:none;z-index:0}
+.ghost span{font-family:"Bebas Neue",sans-serif;font-size:clamp(130px,26vw,400px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(219,180,44,.45);white-space:nowrap;letter-spacing:-.01em}
+.show{position:relative;z-index:2;display:grid;grid-template-columns:minmax(220px,1fr) minmax(300px,1.6fr) minmax(220px,1fr);align-items:center;gap:20px;padding:20px 28px 0;max-width:1400px;margin:0 auto;width:100%}
+.show .who h1{font-size:clamp(56px,7vw,104px)}
+.show .who .kind{color:var(--gold);font-weight:500;margin-top:10px}
+.show .who p{color:#cfcfcf;max-width:34ch;margin-top:14px;font-size:15px}
+.photo{height:min(52vh,520px);display:grid;place-items:center;position:relative}
+.photo img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7));transition:opacity .25s,transform .35s}
+.photo img.swap{opacity:0;transform:translateX(var(--dir,40px)) scale(.97)}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid #444;background:rgba(0,0,0,.4);font-size:22px;display:grid;place-items:center}
+.nav-arrow:hover{border-color:var(--gold);color:var(--gold)}
+.nav-arrow.prev{left:-6px}.nav-arrow.next{right:-6px}
+.acts{display:flex;flex-direction:column;gap:10px;align-items:flex-start;justify-self:end}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold);background:var(--gold);color:#000;font-weight:600;padding:13px 22px;border-radius:999px;text-decoration:none;font-size:15px}
+.btn.line{background:transparent;color:var(--white);border-color:#555}
+.btn.line:hover{border-color:var(--gold);color:var(--gold)}
+.btn.line[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.acts .note{color:var(--muted);font-size:13px;max-width:24ch}
 
-  section{max-width:1200px;margin:auto;padding:72px 20px 0}
-  .sec-title{font-size:clamp(36px,6vw,64px);line-height:1}
-  .sec-title+p{color:var(--muted);margin-top:6px}
+/* Painel: velocímetro, potência, bateria */
+.dash{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-width:980px;margin:18px auto 0;width:calc(100% - 56px);background:#2a2a2a;border:1px solid #2a2a2a;border-radius:22px;overflow:hidden}
+.g{background:#0d0d0d;padding:16px 22px 18px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px}
+.g .val{font-family:"Bebas Neue",sans-serif;font-size:46px;line-height:1}
+.g .val small{font-family:"Be Vietnam Pro",sans-serif;font-size:13px;color:var(--muted);margin-left:4px}
+.g .lab{font-size:13px;color:var(--muted)}
+.speedo{width:86px;height:52px}
+.speedo .track{stroke:#2e2e2e}.speedo .fill{stroke:var(--gold);transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)}
+.speedo .needle{transform-origin:50px 50px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.bars{display:flex;gap:4px;align-items:flex-end;height:44px;width:86px}
+.bars i{flex:1;background:#2e2e2e;border-radius:2px;transition:background .3s}
+.bars i.on{background:var(--gold)}
+.batt{width:86px;height:40px;border:2px solid #555;border-radius:7px;padding:3px;position:relative}
+.batt::after{content:"";position:absolute;right:-7px;top:12px;width:4px;height:12px;background:#555;border-radius:0 2px 2px 0}
+.batt b{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold-deep),var(--gold));transition:width .7s cubic-bezier(.2,.8,.2,1)}
 
-  /* Blocos vídeo + texto (como no site) */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-  .split.rev .media{order:2}
-  .split .media video{width:100%}
-  .split .media.tall video{aspect-ratio:9/16;width:auto;max-width:100%;height:min(80vh,820px);margin:auto}
-  .split .media.square video{aspect-ratio:1/1}
-  .split h2{font-size:clamp(40px,5.5vw,72px);line-height:.95;margin:10px 0 18px}
-  .split p{color:var(--muted);font-size:17px;max-width:520px}
-  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-  .pills span{border:1px solid var(--line);padding:6px 12px;font-size:13px;border-radius:2px}
-  .bignum{font-family:"Bebas Neue",sans-serif;color:var(--gold);font-size:22px;letter-spacing:.2em}
-  .franq video{aspect-ratio:9/16;width:auto;max-width:100%;height:min(80vh,820px);background:#000;display:block;margin:auto}
-  @media(max-width:820px){.split{grid-template-columns:1fr;gap:24px}.split.rev .media{order:0}}
+/* Faixa de modelos */
+.rail-wrap{position:relative;z-index:2;max-width:1400px;width:100%;margin:22px auto 0;padding:0 28px 22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid #3a3a3a;background:transparent;border-radius:999px;padding:7px 16px;font-size:14px;color:#ddd}
+.chip[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.rail button{flex:0 0 132px;scroll-snap-align:start;background:#101010;border:1px solid #262626;border-radius:14px;padding:8px 8px 10px;text-align:left}
+.rail button img{width:100%;height:74px;object-fit:contain}
+.rail button span{display:block;font-family:"Bebas Neue",sans-serif;font-size:20px;line-height:1;margin-top:6px}
+.rail button em{font-style:normal;font-size:11px;color:var(--muted)}
+.rail button[aria-current=true]{border-color:var(--gold);background:#1a160a}
+.rail button:hover{border-color:#555}
 
-  .filters{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:var(--tb);background:var(--bg);z-index:5;padding:14px 0;margin-top:18px}
-  .filters button{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:var(--r);padding:9px 18px;font:inherit;font-size:13px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
-  .filters button[aria-pressed=true]{background:var(--grad);color:#0b0b0b;border-color:transparent;font-weight:600}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;transition:border-color .2s,transform .2s}
-  .card:hover,.card:focus-visible{border-color:var(--gold);transform:translateY(-3px);outline:none}
-  .card .img{aspect-ratio:4/3;background:radial-gradient(circle at 50% 65%,#2a2416,#121212 70%);display:grid;place-items:center;position:relative}
-  .card img{width:100%;height:100%;object-fit:contain;padding:14px}
-  .vtag{position:absolute;top:10px;left:10px;background:var(--grad);color:#0b0b0b;font-size:11px;font-weight:600;padding:3px 8px;border-radius:2px;text-transform:uppercase;letter-spacing:.05em}
-  .card .info{padding:14px 16px 16px}
-  .tag{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.12em}
-  .card h3{font-size:30px;line-height:1;margin:4px 0 12px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .stat{border-left:2px solid var(--gold);padding:2px 8px}
-  .stat b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:24px;line-height:1}
-  .stat span{font-size:11px;color:var(--muted)}
+@media(max-width:980px){
+  .show{grid-template-columns:1fr;text-align:center;padding-top:14px}
+  .show .who p{margin:10px auto 0}
+  .acts{justify-self:center;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center}
+  .acts .note{display:none}
+  .photo{height:min(40vh,380px)}
+  .stage::after{bottom:44%}
+}
+@media(max-width:640px){
+  .dash{width:calc(100% - 28px);grid-template-columns:repeat(3,1fr);border-radius:16px}
+  .g{grid-template-columns:1fr;justify-items:center;text-align:center;padding:12px 6px;gap:8px}
+  .g .val{font-size:34px}
+  .speedo,.bars,.batt{width:64px}.speedo{height:40px}.batt{height:30px}.batt::after{top:8px;height:10px}
+  .rail-wrap{padding:0 14px 16px}
+  .nav-arrow{width:42px;height:42px}
+}
 
-  dialog{border:1px solid var(--line);padding:0;background:var(--card);color:var(--text);border-radius:var(--r);width:min(1080px,95vw);max-height:94vh;overflow-y:auto}
-  dialog::backdrop{background:rgba(0,0,0,.85)}
-  .modal{display:grid;grid-template-columns:1.1fr 1fr}
-  @media(max-width:760px){.modal{grid-template-columns:1fr}}
-  .gal{background:#0e0e0e;padding:16px}
-  .gal .main{aspect-ratio:4/3;display:grid;place-items:center}
-  .gal .main img{max-width:100%;max-height:100%;object-fit:contain}
-  .thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
-  .thumbs button{flex:0 0 62px;height:62px;border:2px solid transparent;border-radius:2px;background:#1b1b1b;padding:2px;cursor:pointer}
-  .thumbs button[aria-current=true]{border-color:var(--gold)}
-  .thumbs img{width:100%;height:100%;object-fit:cover}
-  .det{padding:26px}
-  .det h2{font-size:52px;line-height:1;margin:4px 0 14px}
-  .det p{color:var(--muted);margin:16px 0}
-  .det ul{padding-left:18px;columns:2;column-gap:22px;font-size:14px}
-  @media(max-width:520px){.det ul{columns:1}}
-  .det li{margin-bottom:5px;break-inside:avoid}
-  .det li::marker{color:var(--gold)}
-  .close{position:sticky;float:right;z-index:3;top:10px;margin:10px 10px -48px 0;width:38px;height:38px;border-radius:50%;border:none;background:#000b;color:#fff;font-size:22px;cursor:pointer}
-  .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:2px;padding:2px 10px;font-size:12px;margin-bottom:4px}
-  a.manual{display:inline-block;margin-top:18px;color:var(--gold)}
-  /* Destaques em vídeo dentro do modelo */
-  .feats{border-top:1px solid var(--line);padding:8px 26px 30px}
-  .feats>h3{font-size:34px;margin:22px 0 4px}
-  .feat{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:24px}
-  .feat:nth-child(odd of .feat) .media{order:2}
-  .feat video{width:100%;aspect-ratio:1/1}
-  .feat h4{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:32px;line-height:1;margin-bottom:10px}
-  .feat p{color:var(--muted)}
-  @media(max-width:640px){.feat{grid-template-columns:1fr;gap:12px}.feat .media{order:0!important}}
-  footer{max-width:1200px;margin:80px auto 0;padding:24px 20px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-  @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+/* ---------- Seções claras: ferramentas ---------- */
+.tool{background:var(--paper);color:#111;padding:96px 0}
+.tool + .tool{border-top:1px solid #dcdcd8}
+.tool h2{font-size:clamp(48px,7vw,96px);color:#000}
+.tool .lede{max-width:56ch;color:#4a4a4a;margin-top:14px;font-size:17px}
+.tool.dark{background:var(--black);color:var(--white)}
+.tool.dark h2{color:var(--white)}.tool.dark .lede{color:#bdbdbd}
+
+/* Qual combina */
+.finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;margin-top:48px;align-items:start}
+.q{padding:22px 0;border-top:1px solid #d6d6d2}
+.q:first-child{border-top:0;padding-top:0}
+.q legend,.q .qt{font-weight:600;font-size:18px;margin-bottom:12px;padding:0}
+.q fieldset{border:0;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1px solid #bdbdb8;background:#fff;border-radius:999px;padding:10px 18px;font-size:15px;color:#111}
+.seg button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}
+.range{display:flex;align-items:center;gap:16px}
+.range input{flex:1;accent-color:#000}
+.range output{font-family:"Bebas Neue",sans-serif;font-size:40px;min-width:3.2ch;line-height:1}
+.results{display:grid;gap:14px}
+.pick{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid #e0e0dc;border-radius:22px;padding:16px 20px 16px 16px;text-align:left;width:100%}
+.pick:hover{border-color:#000}
+.pick img{width:150px;height:110px;object-fit:contain;background:#141414;border-radius:14px;padding:6px}
+.pick .nm{font-family:"Bebas Neue",sans-serif;font-size:38px;line-height:1}
+.pick .why{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pick .why span{font-size:13px;background:#f2f2ee;border-radius:999px;padding:4px 10px}
+.pick .why span.ok{background:#f6ecc4}
+.pick:first-child{border:2px solid var(--gold)}
+.pick .rank{font-size:13px;color:#6a6a6a}
+.empty{background:#fff;border-radius:22px;padding:28px;border:1px dashed #bdbdb8}
+@media(max-width:900px){.finder{grid-template-columns:1fr;gap:32px}.pick{grid-template-columns:100px 1fr}.pick img{width:100px;height:80px}}
+
+/* Economia */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;margin-top:48px;align-items:start}
+.field{display:grid;gap:6px;margin-bottom:18px}
+.field label{font-size:15px;color:#cfcfcf}
+.field .in{display:flex;align-items:center;background:#141414;border:1px solid #333;border-radius:14px;padding:0 14px}
+.field input,.field select{flex:1;background:transparent;border:0;color:#fff;font:500 18px "Be Vietnam Pro",sans-serif;padding:13px 0;min-width:0}
+.field select option{background:#141414}
+.field .in span{color:var(--muted);font-size:14px}
+.field input:focus,.field select:focus{outline:none}.field .in:focus-within{border-color:var(--gold)}
+.board{border:1px solid #2c2c2c;border-radius:26px;overflow:hidden}
+.board .top{padding:28px 30px;background:linear-gradient(135deg,#2a2208,#0c0c0c 60%)}
+.board .top p{color:#d8d0b0}
+.board .big{font-family:"Bebas Neue",sans-serif;font-size:clamp(72px,11vw,140px);line-height:.85;color:var(--gold);margin-top:6px}
+.board .top small{color:#bdbdbd;font-size:15px}
+.board .rows{display:grid;grid-template-columns:1fr 1fr}
+.board .rows div{padding:20px 30px;border-top:1px solid #2c2c2c}
+.board .rows div:nth-child(odd){border-right:1px solid #2c2c2c}
+.board .rows b{display:block;font-family:"Bebas Neue",sans-serif;font-size:36px;line-height:1;margin-top:4px}
+.board .rows span{font-size:14px;color:var(--muted)}
+.fine{font-size:13px;color:var(--muted);margin-top:14px;max-width:60ch}
+@media(max-width:900px){.calc{grid-template-columns:1fr;gap:28px}.board .rows div{padding:16px 20px}.board .top{padding:22px 20px}}
+
+/* Vídeos */
+.reel{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px;margin-top:44px}
+.reel figure{position:relative;border-radius:22px;overflow:hidden;background:#111}
+.reel video{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:9/16}
+.reel figure.wide video{aspect-ratio:auto;height:100%}
+.reel figcaption{position:absolute;left:14px;bottom:12px;font-size:14px;background:rgba(0,0,0,.6);padding:4px 12px;border-radius:999px}
+.reel figure.franq{display:grid}
+@media(max-width:900px){.reel{grid-template-columns:1fr 1fr}.reel figure.wide{grid-column:1/-1}.reel figure.wide video{aspect-ratio:16/9}}
+
+footer{border-top:1px solid #222;padding:36px 0 56px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer img{height:34px}
+footer a{color:#ddd}
+
+/* ---------- Bandeja de comparação ---------- */
+.tray{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:25;background:#fff;color:#000;border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 24px)}
+.tray.show{transform:translate(-50%,0)}
+.tray .items{display:flex;gap:6px;overflow-x:auto}
+.tray .it{display:flex;align-items:center;gap:6px;background:#f0f0ec;border-radius:999px;padding:4px 6px 4px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.tray .it button{border:0;background:#ddd;border-radius:50%;width:22px;height:22px;font-size:12px;line-height:1}
+.tray .go{background:#000;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:600;white-space:nowrap}
+.tray .go:disabled{opacity:.4;cursor:default}
+
+/* ---------- Janelas ---------- */
+dialog{border:0;padding:0;background:#111;color:#fff;border-radius:26px;width:min(1100px,95vw);max-height:94vh;overflow-y:auto}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+.x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font-size:20px}
+.det{display:grid;grid-template-columns:1.1fr 1fr}
+.gal{background:#0a0a0a;padding:20px}
+.gal .main{aspect-ratio:4/3;display:grid;place-items:center}
+.gal .main img{max-width:100%;max-height:100%;object-fit:contain}
+.thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+.thumbs button{flex:0 0 62px;height:62px;border:2px solid transparent;border-radius:10px;background:#1b1b1b;padding:2px}
+.thumbs button[aria-current=true]{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover;border-radius:7px}
+.info{padding:30px}
+.info h2{font-size:64px}
+.info .kind{color:var(--gold);margin-top:6px}
+.info p{color:#bdbdbd;margin:16px 0}
+.info ul{padding-left:18px;columns:2;column-gap:24px;font-size:14px;color:#ddd}
+.info li{margin-bottom:5px;break-inside:avoid}.info li::marker{color:var(--gold)}
+.row-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.feats{border-top:1px solid #2a2a2a;padding:10px 30px 34px}
+.feats h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:40px;margin:24px 0 0}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:22px}
+.feat:nth-child(odd of .feat) .media{order:2}
+.feat video{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;display:block;background:#000}
+.feat h4{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:32px;line-height:1;margin-bottom:10px}
+.feat p{color:#bdbdbd}
+@media(max-width:760px){.det{grid-template-columns:1fr}.info ul{columns:1}.feat{grid-template-columns:1fr;gap:12px}.feat .media{order:0!important}.info h2{font-size:52px}}
+
+.cmp{padding:34px 30px 30px}
+.cmp h2{font-size:56px;margin-bottom:22px}
+.cmp table{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:12px 10px;border-top:1px solid #2a2a2a;text-align:left;vertical-align:top}
+.cmp thead th{border-top:0;vertical-align:bottom}
+.cmp thead img{width:100%;max-width:180px;height:110px;object-fit:contain}
+.cmp thead .nm{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:32px;line-height:1;display:block;margin-top:6px}
+.cmp tbody th{color:var(--muted);font-weight:500;width:22%}
+.cmp .bar{height:6px;background:#2a2a2a;border-radius:3px;margin-top:6px;overflow:hidden}
+.cmp .bar b{display:block;height:100%;background:#666}
+.cmp .best{color:var(--gold)}.cmp .best .bar b{background:var(--gold)}
+.cmp-scroll{overflow-x:auto}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<div class="topbar" id="topbar">
+<div class="topbar">
   <a class="logo" href="#"><img src="marca/logo-preto.svg" alt="MotoChefe"></a>
   <nav aria-label="Menu principal">
     <a href="https://motochefebrasil.com.br/sobre/" target="_blank" rel="noopener">Sobre</a>
-    <a href="#modelos">Modelos</a>
+    <a href="#showroom">Modelos</a>
     <a href="https://franquia.motochefe.com.br/" target="_blank" rel="noopener">Seja um Franqueado</a>
     <a href="https://motochefebrasil.com.br/encontre-uma-unidade/" target="_blank" rel="noopener">Encontrar uma loja</a>
     <a href="https://motochefebrasil.com.br/revenda/" target="_blank" rel="noopener">Revenda</a>
@@ -144,7 +255,9 @@
   </div>
   <ul>
     <li><a href="https://motochefebrasil.com.br/sobre/" target="_blank" rel="noopener">Sobre</a></li>
-    <li><a href="#modelos">Modelos</a></li>
+    <li><a href="#showroom">Modelos</a></li>
+    <li><a href="#combina">Qual combina comigo</a></li>
+    <li><a href="#economia">Quanto vou economizar</a></li>
     <li><a href="https://franquia.motochefe.com.br/" target="_blank" rel="noopener">Seja um Franqueado</a></li>
     <li><a href="https://motochefebrasil.com.br/encontre-uma-unidade/" target="_blank" rel="noopener">Encontrar uma loja</a></li>
     <li><a href="https://motochefebrasil.com.br/revenda/" target="_blank" rel="noopener">Revenda</a></li>
@@ -158,165 +271,331 @@
   </div>
 </div>
 
-<header class="hero">
-  <video class="ambient" src="videos/geral/comercial.mp4" poster="imagens/sofia/principal.webp" autoplay muted loop playsinline></video>
-  <div class="in">
-    <span class="eyebrow">Catálogo de motos elétricas</span>
-    <img class="brand" src="marca/logo-branco.svg" alt="MotoChefe">
-    <h1>Líder em mobilidade<br>elétrica leve</h1>
-    <p>Scooters, bikes, triciclos e ciclomotores da linha MotoChefe — <em class="accent">sem CNH, sem combustível, com estilo.</em></p>
-    <a class="btn" href="#modelos">Conheça os modelos →</a>
-    <p class="note">Catálogo de apresentação · site oficial: motochefebrasil.com.br</p>
+<main>
+<!-- Showroom -->
+<section class="stage" id="showroom" aria-label="Showroom de modelos">
+  <div class="ghost" aria-hidden="true"><span id="ghost"></span></div>
+  <div class="show">
+    <div class="who">
+      <h1 class="display" id="s-name">MotoChefe</h1>
+      <div class="kind" id="s-kind"></div>
+      <p id="s-lead"></p>
+    </div>
+    <div class="photo">
+      <img id="s-img" alt="">
+      <button class="nav-arrow prev" id="prev" aria-label="Modelo anterior">‹</button>
+      <button class="nav-arrow next" id="next" aria-label="Próximo modelo">›</button>
+    </div>
+    <div class="acts">
+      <button class="btn" id="s-open">Ver fotos e detalhes</button>
+      <button class="btn line" id="s-cmp" aria-pressed="false">Comparar</button>
+      <p class="note">Use as setas do teclado ou arraste a foto para trocar de modelo.</p>
+    </div>
   </div>
-</header>
 
-<section>
-  <div class="split">
-    <div class="media tall"><video class="ambient" data-src="videos/geral/video-mc.mp4" muted loop playsinline preload="none"></video></div>
-    <div>
-      <span class="bignum">MOTOCHEFE 01</span>
-      <h2>Desde 2019 na <em class="accent">mobilidade elétrica</em> no Brasil</h2>
-      <p>Pioneira na venda de scooters elétricas no país, com montadora nacional, tecnologia própria e uma rede de lojas em todo o Brasil.</p>
-      <div class="pills"><span>Pioneirismo</span><span>Montadora nacional</span><span>Tecnologia avançada</span><span>Escala nacional</span><span>Confiança</span></div>
+  <div class="dash" aria-live="polite">
+    <div class="g">
+      <svg class="speedo" viewBox="0 0 100 58" aria-hidden="true">
+        <path class="track" d="M8 50 A42 42 0 0 1 92 50" fill="none" stroke-width="7" stroke-linecap="round"/>
+        <path class="fill" id="g-arc" d="M8 50 A42 42 0 0 1 92 50" fill="none" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+        <g class="needle" id="g-needle"><line x1="50" y1="50" x2="16" y2="50" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
+        <circle cx="50" cy="50" r="4" fill="#fff"/>
+      </svg>
+      <div><div class="val"><span id="g-vel">0</span><small>km/h</small></div><div class="lab">velocidade máxima</div></div>
+    </div>
+    <div class="g">
+      <div class="bars" id="g-bars" aria-hidden="true"></div>
+      <div><div class="val"><span id="g-pot">0</span><small>W</small></div><div class="lab">potência do motor</div></div>
+    </div>
+    <div class="g">
+      <div class="batt" aria-hidden="true"><b id="g-batt" style="width:0"></b></div>
+      <div><div class="val"><span id="g-aut">0</span><small>km</small></div><div class="lab">de autonomia</div></div>
+    </div>
+  </div>
+
+  <div class="rail-wrap">
+    <div class="chips" id="chips" role="group" aria-label="Filtrar modelos"></div>
+    <div class="rail" id="rail" aria-label="Modelos"></div>
+  </div>
+</section>
+
+<!-- Qual combina -->
+<section class="tool" id="combina">
+  <div class="wrap">
+    <h2 class="display">Qual combina com a sua rotina?</h2>
+    <p class="lede">Responda quatro perguntas e veja os três modelos mais indicados para o seu dia a dia. As respostas atualizam a lista na hora.</p>
+    <div class="finder">
+      <div>
+        <div class="q"><fieldset><legend>Você tem CNH de moto?</legend>
+          <div class="seg" data-q="cnh"><button data-v="nao" aria-pressed="true">Não tenho</button><button data-v="sim" aria-pressed="false">Tenho</button></div></fieldset></div>
+        <div class="q"><label class="qt" for="km">Quantos km você roda por dia?</label>
+          <div class="range"><input type="range" id="km" min="5" max="80" step="5" value="20"><output id="km-out" for="km">20</output></div></div>
+        <div class="q"><fieldset><legend>Quem vai junto?</legend>
+          <div class="seg" data-q="quem"><button data-v="so" aria-pressed="true">Só eu</button><button data-v="garupa" aria-pressed="false">Levo garupa</button><button data-v="carga" aria-pressed="false">Compras ou criança</button></div></fieldset></div>
+        <div class="q"><fieldset><legend>Que tipo você prefere?</legend>
+          <div class="seg" data-q="tipo"><button data-v="todos" aria-pressed="true">Tanto faz</button><button data-v="Scooter" aria-pressed="false">Scooter</button><button data-v="Bike" aria-pressed="false">Bike com pedal</button><button data-v="Triciclo" aria-pressed="false">Três rodas</button></div></fieldset></div>
+      </div>
+      <div class="results" id="results" aria-live="polite"></div>
     </div>
   </div>
 </section>
 
-<section id="modelos">
-  <h2 class="sec-title">Nossos <em class="accent">modelos</em></h2>
-  <p>Toque em um modelo para ver fotos, vídeos e especificações.</p>
-  <nav class="filters" id="filters" aria-label="Filtrar modelos"></nav>
-  <div class="grid" id="grid"></div>
-</section>
-
-<section id="parceria">
-  <div class="split rev">
-    <div class="media square"><video class="ambient" data-src="videos/geral/palmeiras.mp4" muted loop playsinline preload="none"></video></div>
-    <div>
-      <span class="eyebrow">Parceria</span>
-      <h2>Acelerando junto com o <em class="accent">Palmeiras</em></h2>
-      <p>Uma parceria que conecta tradição, paixão nacional e o futuro da mobilidade elétrica.</p>
+<!-- Economia -->
+<section class="tool dark" id="economia">
+  <div class="wrap">
+    <h2 class="display">Quanto você deixa de gastar</h2>
+    <p class="lede">Compare o custo de recarregar uma MotoChefe com o de abastecer uma moto a gasolina no mesmo trajeto.</p>
+    <div class="calc">
+      <div>
+        <div class="field"><label for="c-model">Modelo</label><div class="in"><select id="c-model"></select></div></div>
+        <div class="field"><label for="c-km">Km rodados por dia</label><div class="in"><input id="c-km" type="number" min="1" max="200" value="20" inputmode="numeric"><span>km</span></div></div>
+        <div class="field"><label for="c-dias">Dias de uso por mês</label><div class="in"><input id="c-dias" type="number" min="1" max="31" value="22" inputmode="numeric"><span>dias</span></div></div>
+        <div class="field"><label for="c-kwh">Preço da energia</label><div class="in"><span>R$</span><input id="c-kwh" type="number" step="0.01" min="0" value="0.90" inputmode="decimal"><span>por kWh</span></div></div>
+        <div class="field"><label for="c-gas">Preço da gasolina</label><div class="in"><span>R$</span><input id="c-gas" type="number" step="0.01" min="0" value="6.30" inputmode="decimal"><span>por litro</span></div></div>
+        <div class="field"><label for="c-cons">Consumo da moto a gasolina</label><div class="in"><input id="c-cons" type="number" min="5" max="80" value="40" inputmode="numeric"><span>km por litro</span></div></div>
+      </div>
+      <div>
+        <div class="board" aria-live="polite">
+          <div class="top">
+            <p>Economia estimada em um ano</p>
+            <div class="big" id="r-ano">R$ 0</div>
+            <small id="r-mes"></small>
+          </div>
+          <div class="rows">
+            <div><span>Recarga completa</span><b id="r-rec">R$ 0</b></div>
+            <div><span>Energia por mês</span><b id="r-ele">R$ 0</b></div>
+            <div><span>Gasolina por mês</span><b id="r-gas">R$ 0</b></div>
+            <div><span>Recargas por semana</span><b id="r-sem">0</b></div>
+          </div>
+        </div>
+        <p class="fine" id="r-fine">Estimativa feita a partir da bateria e da autonomia informadas pelo fabricante, com 15% de perda na recarga. O consumo real muda com o peso, o relevo e o modo de pilotagem.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="franquia">
-  <div class="split franq">
-    <div><video src="videos/geral/franqueado.mp4" controls preload="none" playsinline poster="imagens/r10-signature/principal.webp"></video></div>
-    <div>
-      <span class="eyebrow">Rede MotoChefe</span>
-      <h2>Seja um <em class="accent">franqueado</em></h2>
-      <p>Conheça o modelo de negócio da rede que mais cresce em mobilidade elétrica leve no Brasil.</p>
+<!-- Vídeos -->
+<section class="tool dark" id="videos" style="border-top:1px solid #1f1f1f">
+  <div class="wrap">
+    <h2 class="display">Na rua</h2>
+    <div class="reel">
+      <figure class="wide"><video class="ambient" data-src="videos/geral/comercial.mp4" muted loop playsinline preload="none" poster="imagens/sofia/principal.webp"></video><figcaption>Comercial MotoChefe</figcaption></figure>
+      <figure><video class="ambient" data-src="videos/geral/video-mc.mp4" muted loop playsinline preload="none"></video><figcaption>Desde 2019</figcaption></figure>
+      <figure><video class="ambient" data-src="videos/geral/palmeiras.mp4" muted loop playsinline preload="none"></video><figcaption>Parceria com o Palmeiras</figcaption></figure>
+    </div>
+    <div class="row-acts" style="margin-top:28px">
+      <a class="btn" href="https://motochefebrasil.com.br/encontre-uma-unidade/" target="_blank" rel="noopener">Encontrar uma loja</a>
+      <a class="btn line" href="https://franquia.motochefe.com.br/" target="_blank" rel="noopener">Seja um franqueado</a>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
-  Catálogo independente de apresentação — não é o site oficial da MotoChefe. Imagens, vídeos e especificações: motochefebrasil.com.br.
+  <div class="wrap">
+    <img src="marca/logo-branco.svg" alt="MotoChefe">
+    <p>Catálogo de apresentação. Site oficial e lojas autorizadas: <a href="https://motochefebrasil.com.br" target="_blank" rel="noopener">motochefebrasil.com.br</a></p>
+  </div>
 </footer>
 
-<dialog id="dlg" aria-labelledby="dlg-title">
-  <button class="close" aria-label="Fechar" onclick="dlg.close()">×</button>
-  <div class="modal">
-    <div class="gal"><div class="main" id="dlg-main"></div><div class="thumbs" id="dlg-thumbs"></div></div>
-    <div class="det">
-      <span class="tag" id="dlg-tag"></span>
-      <h2 id="dlg-title"></h2>
-      <div class="stats" id="dlg-stats"></div>
-      <p id="dlg-desc"></p>
-      <ul id="dlg-specs"></ul>
-      <a class="manual" id="dlg-manual" target="_blank" rel="noopener">Baixar manual (PDF)</a>
+<div class="tray" id="tray" aria-live="polite">
+  <div class="items" id="tray-items"></div>
+  <button class="go" id="tray-go">Comparar</button>
+</div>
+
+<dialog id="dlg" aria-labelledby="d-name">
+  <button class="x" aria-label="Fechar" data-close>✕</button>
+  <div class="det">
+    <div class="gal"><div class="main" id="d-main"></div><div class="thumbs" id="d-thumbs"></div></div>
+    <div class="info">
+      <h2 class="display" id="d-name"></h2>
+      <div class="kind" id="d-kind"></div>
+      <p id="d-desc"></p>
+      <ul id="d-specs"></ul>
+      <div class="row-acts">
+        <a class="btn" id="d-wa" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+        <a class="btn line" href="https://motochefebrasil.com.br/encontre-uma-unidade/" target="_blank" rel="noopener">Encontrar uma loja</a>
+        <a class="btn line" id="d-manual" target="_blank" rel="noopener">Manual em PDF</a>
+      </div>
     </div>
   </div>
-  <div class="feats" id="dlg-feats"></div>
+  <div class="feats" id="d-feats"></div>
+</dialog>
+
+<dialog id="cmp" aria-labelledby="cmp-t">
+  <button class="x" aria-label="Fechar" data-close>✕</button>
+  <div class="cmp"><h2 class="display" id="cmp-t">Lado a lado</h2><div class="cmp-scroll" id="cmp-body"></div></div>
 </dialog>
 
 <script>
-// Clipes de destaque de cada modelo, com os títulos e textos usados no site
 const DESTAQUES={
-  "giga":[
-    ["videos/giga/liga-com-nfc.mov","Tecnologia e design","Basta aproximar a pulseira NFC e a scooter desperta em silêncio, pronta para rodar. O painel digital futurista acende como um cockpit."],
-    ["videos/giga/bateria-removivel.mov","Bateria removível — energia que vai com você","Bateria de lítio 60V 24Ah removível com alça: carregue em casa, no trabalho ou numa pausa. Até 70 km de autonomia e recarga em 6 a 8 horas em qualquer tomada bivolt."],
-    ["videos/giga/porta-trecos.mov","Porta-objetos — praticidade no dia a dia","Compartimento sob o assento para carteira, óculos, celular ou o carregador da bateria, com acesso fácil pelo banco articulado."]],
-  "big-tri":[
-    ["videos/big-tri/farol.mov","Farol em LED","O farol redondo com assinatura luminosa garante ótima visibilidade e reforça o charme clássico da Big Tri."],
-    ["videos/big-tri/cestinha.mov","Cesta frontal reforçada","Feita em metal, com espaço para pequenas compras, bolsas e objetos do dia a dia."],
-    ["videos/big-tri/banco-duplo.mov","Conforto que vai com você","Assento duplo acolchoado, largo e com encosto firme para pilotar relaxado, seja passeando ou no trânsito."],
-    ["videos/big-tri/bau.mov","Um segredo sob o assento","Baú discreto e espaçoso debaixo do banco para guardar documentos e pequenos objetos com segurança."],
-    ["videos/big-tri/bagagem-traseira.mov","Liberdade para levar mais","Porta-bagagens traseiro robusto para volumes maiores ou para instalar um baú extra."],
-    ["videos/big-tri/painel.mov","O cérebro da viagem","Painel digital de interface limpa e moderna, com as informações essenciais à vista."]],
-  "mc20-mini":[
-    ["videos/mc20-mini/painel.mov","Toque que dá partida","A tecnologia NFC liga e desliga a MC20 Mini só de aproximar o cartão."],
-    ["videos/mc20-mini/farol-led.mov","Olhar moderno","Farol de LED com 3 níveis e setas embutidas: segurança e estilo na frente da scooter."],
-    ["videos/mc20-mini/traseira.mov","Conforto em cada curva","Banco duplo acolchoado com encosto e suspensão traseira dupla para uma pilotagem estável e macia."]],
-  "roma":[
-    ["videos/roma/video-2.mp4","Elegância que atravessa gerações","Um tributo às scooters italianas clássicas: curvas suaves, faróis arredondados e acabamento impecável."],
-    ["videos/roma/video-1.mp4","Energia sob medida","Bateria de lítio removível 72V 25Ah, recarregável em qualquer tomada bivolt em 4 a 6 horas."]]
+  "giga":[["videos/giga/liga-com-nfc.mov","Liga com um gesto","Aproxime a pulseira NFC e a scooter liga em silêncio, com o painel digital acendendo como um cockpit."],["videos/giga/bateria-removivel.mov","Bateria que vai com você","Bateria de lítio 60V 24Ah removível com alça: carregue em casa, no trabalho ou numa pausa. Até 70 km e recarga em 6 a 8 horas."],["videos/giga/porta-trecos.mov","Porta-objetos sob o banco","Espaço para carteira, óculos, celular ou o carregador, com acesso pelo banco articulado."]],
+  "big-tri":[["videos/big-tri/farol.mov","Farol em LED","Farol redondo com assinatura luminosa: boa visibilidade e o charme clássico da Big Tri."],["videos/big-tri/cestinha.mov","Cesta frontal reforçada","Feita em metal, para compras, bolsas e objetos do dia a dia."],["videos/big-tri/banco-duplo.mov","Assento duplo","Acolchoado, largo e com encosto firme para pilotar sem cansar."],["videos/big-tri/bau.mov","Baú sob o assento","Espaço discreto para documentos e objetos pequenos."],["videos/big-tri/bagagem-traseira.mov","Porta-bagagens traseiro","Robusto, para volumes maiores ou um baú extra."],["videos/big-tri/painel.mov","Painel digital","Interface limpa, com as informações essenciais à vista."]],
+  "mc20-mini":[["videos/mc20-mini/painel.mov","Partida por cartão","A tecnologia NFC liga e desliga a MC20 Mini só de aproximar o cartão."],["videos/mc20-mini/farol-led.mov","Farol de LED com 3 níveis","Setas embutidas e iluminação forte na frente da scooter."],["videos/mc20-mini/traseira.mov","Conforto para dois","Banco duplo com encosto e suspensão traseira dupla."]],
+  "roma":[["videos/roma/video-2.mp4","Estilo italiano","Curvas suaves, faróis arredondados e acabamento das scooters clássicas."],["videos/roma/video-1.mp4","Bateria 72V 25Ah","Removível e recarregável em qualquer tomada bivolt em 4 a 6 horas."]]
 };
-const grid=document.getElementById('grid'),filters=document.getElementById('filters'),dlg=document.getElementById('dlg');
-let motos=[],base='';
-const label=m=>`${m.tipo} · ${m.categoria}`;
-const stats=m=>`<div class="stat"><b>${m.velocidade_kmh}</b><span>km/h</span></div><div class="stat"><b>${m.potencia_w}</b><span>watts</span></div><div class="stat"><b>${m.autonomia_km}</b><span>km autonomia</span></div>`;
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:n<100?2:0});
+let M=[],base='',list=[],cur=0,filter='Todos';const compare=new Set();
 
-fetch('motos.json').then(r=>r.json()).then(d=>{
-  motos=d.motos;base=d.base_imagens;
-  const cats=['Todos','Scooter','Bike','Triciclo','Ciclomotor'];
-  filters.innerHTML=cats.map((c,i)=>`<button aria-pressed="${i===0}" data-f="${c}">${c}</button>`).join('');
-  filters.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-    filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)};
-  render('Todos');
-});
-
-function render(f){
-  const list=motos.filter(m=>f==='Todos'||m.tipo===f||m.categoria===f);
-  grid.innerHTML=list.map(m=>`<button class="card" data-slug="${m.slug}">
-    <div class="img"><img src="${m.fotos[0]}" alt="${esc(m.nome)}" loading="lazy">${DESTAQUES[m.slug]?'<span class="vtag">▶ Vídeos</span>':''}</div>
-    <div class="info"><span class="tag">${esc(label(m))}</span><h3>${esc(m.nome)}</h3><div class="stats">${stats(m)}</div></div></button>`).join('');
+/* ----- dados derivados das especificações ----- */
+function enrich(m){
+  const t=m.especificacoes.join(' | ');
+  const b=t.match(/(\d{2})\s*[Vv]\D{0,4}?(\d{1,2}(?:[.,]\d)?)\s*A/);
+  m.wh=b?+b[1]*parseFloat(b[2].replace(',','.')):null;
+  m.bateria=b?`${b[1]}V ${b[2]}Ah`:'—';
+  const kg=[...t.matchAll(/(?:carga|peso suportado|suporta|capacidade)[^|]*?(\d{3})\s*kg/gi)].map(x=>+x[1]);
+  m.carga=kg.length?Math.max(...kg):null;
+  const r=t.match(/(\d)\s*(?:a|-|–)\s*(\d)\s*horas/i)||t.match(/(?:até|em)\s*(\d)\s*horas/i)||t.match(/(\d)\s*horas/i);
+  m.recarga=r?(r[2]?`${r[1]} a ${r[2]} h`:`até ${r[1]} h`):'—';
+  m.cnh=m.categoria==='Ciclomotor';
+  m.garupa=/garupa|passageiro|2 pessoas|3 pessoas|banco duplo|assento duplo|encosto/i.test(t)||m.tipo==='Triciclo';
+  m.carrega=m.tipo==='Triciclo'||/cesta|baú|bau |bagagem|cadeirinha/i.test(t);
+  m.nfc=/nfc/i.test(t);
 }
-grid.onclick=e=>{const c=e.target.closest('.card');if(c)open(motos.find(m=>m.slug===c.dataset.slug))};
 
-function open(m){
-  document.getElementById('dlg-tag').textContent=label(m);
-  document.getElementById('dlg-title').innerHTML=(m.destaque?`<span class="badge">${esc(m.destaque)}</span><br>`:'')+esc(m.nome);
-  document.getElementById('dlg-stats').innerHTML=stats(m);
-  document.getElementById('dlg-desc').textContent=[m.resumo,m.descricao].filter(Boolean).join(' ');
-  document.getElementById('dlg-specs').innerHTML=m.especificacoes.map(s=>`<li>${esc(s)}</li>`).join('');
-  const man=document.getElementById('dlg-manual');man.href=base+m.manual;man.hidden=!m.manual;
-  const main=document.getElementById('dlg-main'),th=document.getElementById('dlg-thumbs');
-  const show=i=>{main.innerHTML=`<img src="${m.fotos[i]}" alt="${esc(m.nome)}">`;
-    th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',i===j))};
+/* ----- showroom ----- */
+const chipsDef=[['Todos','Todos'],['Scooter','Scooters'],['Bike','Bikes'],['Triciclo','Triciclos'],['Ciclomotor','Ciclomotores'],['semcnh','Sem CNH']];
+function applyFilter(f){filter=f;list=M.filter(m=>f==='Todos'||m.tipo===f||m.categoria===f||(f==='semcnh'&&!m.cnh));
+  $('#chips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+  $('#rail').innerHTML=list.map((m,i)=>`<button data-i="${i}" aria-label="${esc(m.nome)}"><img src="${m.fotos[0]}" alt="" loading="lazy"><span>${esc(m.nome)}</span><em>${esc(m.tipo)}</em></button>`).join('');
+  select(0,0)}
+function select(i,dir=1){
+  if(!list.length)return;cur=(i+list.length)%list.length;const m=list[cur];
+  const img=$('#s-img');img.style.setProperty('--dir',(dir>=0?40:-40)+'px');img.classList.add('swap');
+  const pre=new Image();pre.src=m.fotos[0];
+  const done=()=>{img.src=m.fotos[0];img.alt=m.nome;requestAnimationFrame(()=>img.classList.remove('swap'))};
+  pre.complete?setTimeout(done,120):(pre.onload=pre.onerror=done);
+  $('#ghost').textContent=m.nome;$('#s-name').textContent=m.nome;
+  $('#s-kind').textContent=`${m.tipo} ${m.categoria.toLowerCase()}${m.cnh?', exige CNH':', dispensa CNH e placa'}`;
+  $('#s-lead').textContent=m.resumo;
+  gauges(m);
+  $('#s-cmp').setAttribute('aria-pressed',compare.has(m.slug));$('#s-cmp').textContent=compare.has(m.slug)?'Na comparação ✓':'Comparar';
+  $('#rail').querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-current',j===cur);if(j===cur)b.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})});
+  history.replaceState(null,'','#'+m.slug);
+  $('#c-model').value=m.slug;calc();
+}
+const BARS=10;$('#g-bars').innerHTML='<i></i>'.repeat(BARS);
+function count(el,to){const from=+el.textContent||0,t0=performance.now(),d=matchMedia('(prefers-reduced-motion: reduce)').matches?0:650;
+  const step=t=>{const k=d?Math.min(1,(t-t0)/d):1;el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function gauges(m){
+  const v=Math.min(1,m.velocidade_kmh/60);$('#g-arc').style.strokeDashoffset=100-v*100;$('#g-needle').style.transform=`rotate(${v*180}deg)`;
+  const on=Math.round(Math.min(1,m.potencia_w/3000)*BARS);$('#g-bars').querySelectorAll('i').forEach((b,j)=>b.classList.toggle('on',j<Math.max(1,on)));
+  $('#g-batt').style.width=Math.min(100,m.autonomia_km/80*100)+'%';
+  count($('#g-vel'),m.velocidade_kmh);count($('#g-pot'),m.potencia_w);count($('#g-aut'),m.autonomia_km);
+}
+$('#prev').onclick=()=>select(cur-1,-1);$('#next').onclick=()=>select(cur+1,1);
+$('#rail').onclick=e=>{const b=e.target.closest('button');if(b)select(+b.dataset.i,+b.dataset.i>=cur?1:-1)};
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||$('#drawer').classList.contains('open'))return;
+  const r=$('#showroom').getBoundingClientRect();if(r.bottom<200||r.top>innerHeight/2)return;
+  if(e.key==='ArrowRight'){select(cur+1,1);e.preventDefault()}if(e.key==='ArrowLeft'){select(cur-1,-1);e.preventDefault()}});
+let sx=null;const ph=$('.photo');ph.addEventListener('pointerdown',e=>{sx=e.clientX});ph.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40)select(cur+(e.clientX<sx?1:-1),e.clientX<sx?1:-1);sx=null});
+$('#s-open').onclick=()=>openDet(list[cur]);$('#s-img').onclick=()=>openDet(list[cur]);$('#s-img').style.cursor='zoom-in';
+$('#s-cmp').onclick=()=>{toggleCmp(list[cur].slug);select(cur,0)};
+
+/* ----- comparação ----- */
+function toggleCmp(slug){if(compare.has(slug))compare.delete(slug);else{if(compare.size>=3)compare.delete([...compare][0]);compare.add(slug)}tray()}
+function tray(){const t=$('#tray');t.classList.toggle('show',compare.size>0);
+  $('#tray-items').innerHTML=[...compare].map(s=>{const m=M.find(x=>x.slug===s);return `<span class="it">${esc(m.nome)}<button data-s="${s}" aria-label="Tirar ${esc(m.nome)}">✕</button></span>`}).join('');
+  $('#tray-go').disabled=compare.size<2;$('#tray-go').textContent=compare.size<2?'Escolha mais um':'Comparar '+compare.size}
+$('#tray-items').onclick=e=>{const b=e.target.closest('button');if(b){compare.delete(b.dataset.s);tray();select(cur,0)}};
+$('#tray-go').onclick=()=>{
+  const ms=[...compare].map(s=>M.find(x=>x.slug===s));
+  const num=(lab,k,u,hi=true)=>{const vals=ms.map(m=>m[k]||0),best=hi?Math.max(...vals):Math.min(...vals),mx=Math.max(...vals)||1;
+    return `<tr><th scope="row">${lab}</th>${ms.map(m=>{const v=m[k];return `<td class="${v&&v===best&&ms.length>1?'best':''}">${v?v.toLocaleString('pt-BR')+' '+u:'—'}<div class="bar"><b style="width:${(v||0)/mx*100}%"></b></div></td>`}).join('')}</tr>`};
+  const txt=(lab,f)=>`<tr><th scope="row">${lab}</th>${ms.map(m=>`<td>${f(m)}</td>`).join('')}</tr>`;
+  $('#cmp-body').innerHTML=`<table><thead><tr><th></th>${ms.map(m=>`<th scope="col"><img src="${m.fotos[0]}" alt=""><span class="nm">${esc(m.nome)}</span></th>`).join('')}</tr></thead><tbody>
+    ${num('Velocidade máxima','velocidade_kmh','km/h')}${num('Potência','potencia_w','W')}${num('Autonomia','autonomia_km','km')}${num('Carga máxima','carga','kg')}
+    ${txt('Tipo',m=>esc(m.tipo+' '+m.categoria.toLowerCase()))}${txt('CNH',m=>m.cnh?'Exige CNH':'Dispensa CNH e placa')}
+    ${txt('Bateria',m=>esc(m.bateria))}${txt('Recarga',m=>esc(m.recarga))}${txt('Leva garupa',m=>m.garupa?'Sim':'Não informado')}${txt('Partida por NFC',m=>m.nfc?'Sim':'Não')}
+    </tbody></table>`;
+  $('#cmp').showModal()};
+
+/* ----- detalhes ----- */
+function openDet(m){
+  $('#d-name').textContent=m.nome;$('#d-kind').textContent=`${m.tipo} ${m.categoria.toLowerCase()} · ${m.velocidade_kmh} km/h · ${m.potencia_w} W · ${m.autonomia_km} km`;
+  $('#d-desc').textContent=[m.resumo,m.descricao].filter(Boolean).join(' ');
+  $('#d-specs').innerHTML=m.especificacoes.map(s=>`<li>${esc(s)}</li>`).join('');
+  const man=$('#d-manual');man.href=base+m.manual;man.hidden=!m.manual;
+  const link=location.href.split('#')[0]+'#'+m.slug;
+  $('#d-wa').href='https://wa.me/?text='+encodeURIComponent(`Olha a ${m.nome} da MotoChefe: ${m.velocidade_kmh} km/h, ${m.autonomia_km} km de autonomia. ${link}`);
+  const main=$('#d-main'),th=$('#d-thumbs');
+  const show=i=>{main.innerHTML=`<img src="${m.fotos[i]}" alt="${esc(m.nome)}">`;th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',i===j))};
   th.innerHTML=m.fotos.map((f,i)=>`<button aria-label="Foto ${i+1}"><img src="${f}" alt="" loading="lazy"></button>`).join('');
-  th.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i));
-  show(0);
+  th.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i));show(0);
   const ds=DESTAQUES[m.slug]||[];
-  document.getElementById('dlg-feats').innerHTML=ds.length?`<h3>Detalhes que <em class="accent">fazem a diferença</em></h3>`+ds.map(([src,t,p])=>
-    `<div class="feat"><div class="media"><video class="ambient" data-src="${src}" muted loop playsinline preload="none"></video></div><div><h4>${esc(t)}</h4><p>${esc(p)}</p></div></div>`).join(''):'';
-  document.getElementById('dlg-feats').hidden=!ds.length;
-  pageVideos().forEach(v=>v.pause());
-  dlg.showModal();dlg.scrollTop=0;
-  document.querySelectorAll('#dlg-feats video').forEach(v=>featIO.observe(v));
+  $('#d-feats').innerHTML=ds.length?`<h3>Em detalhe</h3>`+ds.map(([src,t,p])=>`<div class="feat"><div class="media"><video class="ambient" data-src="${src}" muted loop playsinline preload="none"></video></div><div><h4>${esc(t)}</h4><p>${esc(p)}</p></div></div>`).join(''):'';
+  $('#d-feats').hidden=!ds.length;
+  pageVideos().forEach(v=>v.pause());$('#dlg').showModal();$('#dlg').scrollTop=0;
+  $('#d-feats').querySelectorAll('video').forEach(v=>featIO.observe(v));
 }
-dlg.addEventListener('close',()=>{
-  document.querySelectorAll('#dlg-feats video').forEach(v=>{featIO.unobserve(v);v.pause();v.removeAttribute('src');v.load()});
-  document.getElementById('dlg-feats').innerHTML='';
-  pageVideos().forEach(v=>{if(v.dataset.visible==='1')play(v)});
-});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+$('#dlg').addEventListener('close',()=>{$('#d-feats').querySelectorAll('video').forEach(v=>{featIO.unobserve(v);v.pause();v.removeAttribute('src');v.load()});$('#d-feats').innerHTML='';
+  pageVideos().forEach(v=>{if(v.dataset.visible==='1')play(v)})});
 
-// Vídeos rodam sozinhos, sem som e em loop, só enquanto estão visíveis (como no site)
-const pageVideos=()=>[...document.querySelectorAll('body > header video.ambient, section video.ambient')];
+/* ----- qual combina ----- */
+const ans={cnh:'nao',quem:'so',tipo:'todos'};
+document.querySelectorAll('.seg').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;ans[g.dataset.q]=b.dataset.v;
+  g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));finder()});
+$('#km').oninput=()=>{$('#km-out').textContent=$('#km').value;$('#c-km').value=$('#km').value;finder();calc()};
+function finder(){
+  const km=+$('#km').value;
+  const scored=M.filter(m=>ans.cnh==='sim'||!m.cnh).map(m=>{let s=0;const why=[];
+    if(ans.tipo!=='todos'){if(m.tipo===ans.tipo){s+=4;why.push(['ok',m.tipo==='Bike'?'Tem pedal':m.tipo==='Triciclo'?'Três rodas':'Scooter'])}else s-=4}
+    const folga=m.autonomia_km/km;
+    if(folga>=2){s+=3;why.push(['ok',`Roda ${km} km e sobra bateria`])}else if(folga>=1.25){s+=2;why.push(['ok',`Cobre seus ${km} km`])}else if(folga>=1){s+=0;why.push(['',`Cobre ${km} km no limite`])}else{s-=6;why.push(['',`Autonomia de ${m.autonomia_km} km`])}
+    if(ans.quem==='garupa'){if(m.garupa){s+=3;why.push(['ok','Leva garupa'])}else s-=3}
+    if(ans.quem==='carga'){if(m.carrega){s+=3;why.push(['ok',m.tipo==='Triciclo'?'Estável para levar carga':'Tem cesta ou baú'])}else s-=2}
+    if(!m.cnh)why.push(['','Sem CNH']);
+    return {m,s:s+m.autonomia_km/100,why}}).sort((a,b)=>b.s-a.s).slice(0,3);
+  $('#results').innerHTML=scored.length&&scored[0].s>-2?scored.map((r,i)=>`<button class="pick" data-s="${r.m.slug}"><img src="${r.m.fotos[0]}" alt=""><div>
+    <div class="rank">${i===0?'Mais indicada para você':i+1+'ª opção'}</div><div class="nm">${esc(r.m.nome)}</div>
+    <div class="why">${r.why.slice(0,4).map(([c,t])=>`<span class="${c}">${esc(t)}</span>`).join('')}</div></div></button>`).join('')
+    :`<div class="empty"><b>Nenhum modelo cobre essa combinação.</b><p>Tente diminuir os km por dia ou marcar "Tanto faz" no tipo.</p></div>`;
+}
+$('#results').onclick=e=>{const b=e.target.closest('.pick');if(!b)return;goTo(b.dataset.s)};
+function goTo(slug){if(!list.find(m=>m.slug===slug))applyFilter('Todos');select(list.findIndex(m=>m.slug===slug));$('#showroom').scrollIntoView()}
+
+/* ----- economia ----- */
+const avgWhKm=()=>{const v=M.filter(m=>m.wh).map(m=>m.wh/m.autonomia_km);return v.reduce((a,b)=>a+b,0)/v.length};
+function calc(){
+  const m=M.find(x=>x.slug===$('#c-model').value);if(!m)return;
+  const km=Math.max(0,+$('#c-km').value||0),dias=Math.max(0,+$('#c-dias').value||0),kwh=Math.max(0,+$('#c-kwh').value||0),gas=Math.max(0,+$('#c-gas').value||0),cons=Math.max(1,+$('#c-cons').value||1);
+  const whkm=m.wh?m.wh/m.autonomia_km:avgWhKm(),perda=1.15;
+  const rec=(m.wh||whkm*m.autonomia_km)/1000*kwh*perda,ele=km*dias*whkm/1000*kwh*perda,g=km*dias/cons*gas,eco=g-ele;
+  $('#r-ano').textContent=brl(Math.max(0,eco*12));$('#r-mes').textContent=`${brl(Math.max(0,eco))} por mês com a ${m.nome}`;
+  $('#r-rec').textContent=brl(rec);$('#r-ele').textContent=brl(ele);$('#r-gas').textContent=brl(g);
+  $('#r-sem').textContent=(km*Math.min(7,dias/4.3)/m.autonomia_km).toLocaleString('pt-BR',{maximumFractionDigits:1});
+  $('#r-fine').textContent=(m.wh?`Bateria da ${m.nome}: ${m.bateria}. `:`O fabricante não informa a bateria da ${m.nome}; usamos a média dos outros modelos. `)+'Estimativa com 15% de perda na recarga. O consumo real muda com o peso, o relevo e o modo de pilotagem.';
+}
+['#c-km','#c-dias','#c-kwh','#c-gas','#c-cons','#c-model'].forEach(s=>$(s).addEventListener('input',calc));
+
+/* ----- vídeos: só tocam quando visíveis ----- */
+const pageVideos=()=>[...document.querySelectorAll('main video.ambient')];
 function play(v){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}
-const watch=(root)=>new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.dataset.visible=e.isIntersecting?'1':'0';
-  if(e.isIntersecting&&!(root===null&&dlg.open))play(v);else v.pause()}),{root,threshold:.25});
-const pageIO=watch(null),featIO=watch(dlg);
-// botão Menu abre a lista completa
-const drawer=document.getElementById('drawer'),mOpen=document.getElementById('menu-open'),mClose=document.getElementById('menu-close');
+const watch=root=>new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.dataset.visible=e.isIntersecting?'1':'0';
+  if(e.isIntersecting&&!(root===null&&$('#dlg').open))play(v);else v.pause()}),{root,threshold:.25});
+const pageIO=watch(null),featIO=watch($('#dlg'));
+
+/* ----- menu ----- */
+const drawer=$('#drawer'),mOpen=$('#menu-open'),mClose=$('#menu-close');
 const setMenu=o=>{drawer.classList.toggle('open',o);mOpen.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';(o?mClose:mOpen).focus()};
 mOpen.onclick=()=>setMenu(true);mClose.onclick=()=>setMenu(false);
 drawer.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))setMenu(false)});
-pageVideos().forEach(v=>pageIO.observe(v));
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ----- início ----- */
+fetch('motos.json').then(r=>r.json()).then(d=>{
+  M=d.motos;base=d.base_imagens;M.forEach(enrich);
+  $('#chips').innerHTML=chipsDef.map(([f,l])=>`<button class="chip" data-f="${f}" aria-pressed="false">${l}</button>`).join('');
+  $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)applyFilter(b.dataset.f)};
+  $('#c-model').innerHTML=M.map(m=>`<option value="${m.slug}">${esc(m.nome)}</option>`).join('');
+  applyFilter('Todos');
+  const h=location.hash.slice(1),start=M.findIndex(m=>m.slug===h);
+  select(start>=0?start:M.findIndex(m=>m.slug==='sofia'),0);
+  finder();pageVideos().forEach(v=>pageIO.observe(v));
+});
 </script>
 </body>
 </html>
