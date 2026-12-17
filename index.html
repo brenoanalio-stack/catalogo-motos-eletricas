@@ -102,7 +102,7 @@ header nav a:hover{color:var(--go)}
 .marker span{position:absolute;top:0;left:8px;background:var(--lane);color:var(--asphalt);font-weight:800;font-size:13px;padding:5px 10px;border-radius:6px;white-space:nowrap}
 .marker.flip span{left:auto;right:8px}
 .road-note{max-width:1280px;margin:0 auto;padding:4px 32px 30px;color:#8d949a;font-size:14px}
-@media(max-width:700px){.road-in{padding:52px 14px 14px;min-width:720px}.lanes{grid-template-columns:130px minmax(0,1fr)}.axis{margin-left:130px}.marker{left:calc(130px + (100% - 130px)*var(--m))}.lane-lab b{font-size:26px}.car img{width:74px;height:58px}.car{margin-left:-30px}.road-note{padding:4px 18px 24px}}
+@media(max-width:700px){.road-in{padding:52px 16px 14px;min-width:0}.lanes{grid-template-columns:minmax(0,1fr)}.lane-lab{flex-direction:row;align-items:center;gap:10px;height:auto;padding:14px 0 0;flex-wrap:wrap}.lane-lab .st{margin-top:0}.lane-road{height:78px;border-top:0;overflow:hidden}.lanerow:first-child .lane-lab{border-top-color:transparent}.axis{margin-left:0}.marker{left:calc(100%*var(--m))}.lane-lab b{font-size:24px}.car img{width:60px;height:48px}.car{margin-left:-30px}.lane-road .charge{bottom:16px}.convoy{bottom:10px}.tick:nth-child(even){display:none}.tick:first-child{transform:none}.road-note{padding:4px 18px 24px}}
 @media(prefers-reduced-motion:reduce){.convoy{transform:none;opacity:1}.lane-road .charge{width:calc(var(--p)*100%)}}
 @media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}.hero{padding-top:36px}}
 
