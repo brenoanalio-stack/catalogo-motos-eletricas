@@ -152,7 +152,7 @@ img{display:block}
 .field .in{display:flex;align-items:center;background:#141414;border:1px solid #333;border-radius:14px;padding:0 14px}
 .field input,.field select{flex:1;background:transparent;border:0;color:#fff;font:500 18px "Be Vietnam Pro",sans-serif;padding:13px 0;min-width:0}
 .field select option{background:#141414}
-.field .in span{color:var(--muted);font-size:14px}
+.field .in span{color:var(--muted);font-size:14px}.field .in span:first-child{margin-right:6px}
 .field input:focus,.field select:focus{outline:none}.field .in:focus-within{border-color:var(--gold)}
 .board{border:1px solid #2c2c2c;border-radius:26px;overflow:hidden}
 .board .top{padding:28px 30px;background:linear-gradient(135deg,#2a2208,#0c0c0c 60%)}
@@ -477,7 +477,7 @@ function select(i,dir=1){
   history.replaceState(null,'','#'+m.slug);
   $('#c-model').value=m.slug;calc();
 }
-const BARS=10;$('#g-bars').innerHTML='<i></i>'.repeat(BARS);
+const BARS=10;$('#g-bars').innerHTML=Array.from({length:BARS},(_,j)=>`<i style="height:${28+j*8}%"></i>`).join('');
 function count(el,to){const from=+el.textContent||0,t0=performance.now(),d=matchMedia('(prefers-reduced-motion: reduce)').matches?0:650;
   const id=(el._n=(el._n||0)+1);
   const step=t=>{if(el._n!==id)return;const k=d?Math.min(1,(t-t0)/d):1;el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
