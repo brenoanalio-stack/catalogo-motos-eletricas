@@ -120,8 +120,8 @@ header nav a:hover{color:var(--go)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:22px}
 .card{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #d8dbd8}
 .card .ph{position:relative;border:0;padding:0;aspect-ratio:4/3;width:100%;overflow:hidden;background:var(--tile)}
-.card .ph img{position:absolute;inset:4% 5%;width:90%;height:92%;object-fit:contain;transition:transform .3s ease;filter:drop-shadow(0 14px 12px rgba(0,0,0,.22))}
-.card .ph:hover img{transform:scale(1.05)}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 90%;transition:transform .3s ease;filter:drop-shadow(0 14px 12px rgba(0,0,0,.22))}
+.card .ph:hover img{transform:scale(1.06)}
 .t-Scooter{--tile:#DCE2E6}.t-Bike{--tile:#E1E5D6}.t-Triciclo{--tile:#E8DED3}.t-Ciclomotor{--tile:#D6D9E3}
 .badge{position:absolute;left:12px;top:12px;background:var(--asphalt);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:6px}
 .badge.vid{left:auto;right:12px;background:#fff;color:var(--asphalt)}
