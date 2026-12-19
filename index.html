@@ -119,8 +119,8 @@ header nav a:hover{color:var(--go)}
 @media(max-width:700px){.tools{position:static}.tools .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.chip{white-space:nowrap}.tools .sp{display:none}.search{flex:1;min-width:0}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:22px}
 .card{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #d8dbd8}
-.card .ph{position:relative;border:0;padding:18px;aspect-ratio:4/3;display:grid;place-items:center;background:var(--tile)}
-.card .ph img{max-height:100%;object-fit:contain;transition:transform .3s ease;filter:drop-shadow(0 14px 12px rgba(0,0,0,.22))}
+.card .ph{position:relative;border:0;padding:0;aspect-ratio:4/3;width:100%;overflow:hidden;background:var(--tile)}
+.card .ph img{position:absolute;inset:4% 5%;width:90%;height:92%;object-fit:contain;transition:transform .3s ease;filter:drop-shadow(0 14px 12px rgba(0,0,0,.22))}
 .card .ph:hover img{transform:scale(1.05)}
 .t-Scooter{--tile:#DCE2E6}.t-Bike{--tile:#E1E5D6}.t-Triciclo{--tile:#E8DED3}.t-Ciclomotor{--tile:#D6D9E3}
 .badge{position:absolute;left:12px;top:12px;background:var(--asphalt);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:6px}
@@ -694,7 +694,7 @@ function enrich(m){
   m.garupa=/garupa|passageiro|2 pessoas|3 pessoas|dois ocupantes|carona|banco duplo|assento duplo|encosto/i.test(all)||m.tipo==='Triciclo';
   m.carrega=m.tipo==='Triciclo'||/cesta|baú|bau |bagagem|cadeirinha/i.test(all);
   m.nfc=/nfc/i.test(t);
-  m.tile=m.cnh?'Ciclomotor':m.tipo;
+  m.tile=m.cnh?'Ciclomotor':m.tipo;m.cover=m.capa||m.fotos[0];m.galeria=m.capa?[m.capa,...m.fotos.slice(1)]:m.fotos;
   m.kind=`${m.tipo}, ${m.cnh?'exige CNH':'sem CNH'}`;
 }
 const specs3=m=>`<div><dt>Velocidade</dt><dd>${m.velocidade_kmh} km/h</dd></div><div><dt>Autonomia</dt><dd>${m.autonomia_km} km</dd></div><div><dt>Potência</dt><dd>${num(m.potencia_w)} W</dd></div>`;
@@ -707,7 +707,7 @@ function buildRoad(){
   const groups={};pool.forEach(m=>(groups[m.autonomia_km]??=[]).push(m));
   const lanes=Object.keys(groups).map(Number).sort((a,b)=>a-b).map((a,i)=>{const ms=groups[a];
     return `<div class="lanerow" data-a="${a}" style="--p:${a/RMAX};--d:${i}"><div class="lane-lab"><b>${a} km</b><span>${ms.length} ${ms.length>1?'modelos':'modelo'}</span><span class="st"></span></div>
-    <div class="lane-road"><div class="charge"></div><div class="convoy">${ms.map(m=>`<button class="car" data-open="${m.slug}" aria-label="${esc(m.nome)}, ${a} km de autonomia"><img src="${m.fotos[0]}" alt=""><span class="nm">${esc(m.nome)}</span></button>`).join('')}</div></div></div>`}).join('');
+    <div class="lane-road"><div class="charge"></div><div class="convoy">${ms.map(m=>`<button class="car" data-open="${m.slug}" aria-label="${esc(m.nome)}, ${a} km de autonomia"><img src="${m.cover}" alt=""><span class="nm">${esc(m.nome)}</span></button>`).join('')}</div></div></div>`}).join('');
   let ticks='';for(let k=0;k<=RMAX;k+=10)ticks+=`<span class="tick" style="left:${k/RMAX*100}%">${k} km</span>`;
   $('#track').innerHTML=`<div class="lanes">${lanes}<div class="marker"><span></span></div></div><div class="axis">${ticks}</div>`;
   ruler();
@@ -741,7 +741,7 @@ function grid(){
   const l=filtered();
   $('#count').textContent=`${l.length} de ${M.length} modelos`;
   $('#grid').innerHTML=l.length?l.map(m=>`<article class="card t-${m.tile}">
-    <button class="ph" data-open="${m.slug}" aria-label="Ver ${esc(m.nome)}"><img src="${m.fotos[0]}" alt="" loading="lazy">${m.cnh?'<span class="badge">Exige CNH</span>':''}${DESTAQUES[m.slug]?'<span class="badge vid">Com vídeo</span>':''}</button>
+    <button class="ph" data-open="${m.slug}" aria-label="Ver ${esc(m.nome)}"><img src="${m.cover}" alt="" loading="lazy">${m.cnh?'<span class="badge">Exige CNH</span>':''}${DESTAQUES[m.slug]?'<span class="badge vid">Com vídeo</span>':''}</button>
     <div class="bd"><h3>${esc(m.nome)}</h3><div class="kd">${esc(m.kind)}${m.garupa?', leva garupa':''}</div>
     <dl class="specs">${specs3(m)}</dl>
     <div class="ac"><button class="btn" data-open="${m.slug}">Detalhes</button><button class="btn ghost" data-ar="${m.slug}">Na garagem</button>
@@ -766,7 +766,7 @@ $('#tray-go').onclick=()=>{
   const ms=[...compare].map(s=>M.find(m=>m.slug===s));
   const nrow=(lab,k,u)=>{const v=ms.map(m=>m[k]||0),best=Math.max(...v),mx=best||1;return `<tr><th scope="row">${lab}</th>${ms.map(m=>`<td class="${m[k]&&m[k]===best?'best':''}">${m[k]?num(m[k])+' '+u:'Não informado'}<div class="bar"><b style="width:${(m[k]||0)/mx*100}%"></b></div></td>`).join('')}</tr>`};
   const trow=(lab,f)=>`<tr><th scope="row">${lab}</th>${ms.map(m=>`<td>${f(m)}</td>`).join('')}</tr>`;
-  $('#cmp-body').innerHTML=`<table><thead><tr><th></th>${ms.map(m=>`<th scope="col"><img src="${m.fotos[0]}" alt=""><span class="nm">${esc(m.nome)}</span></th>`).join('')}</tr></thead><tbody>
+  $('#cmp-body').innerHTML=`<table><thead><tr><th></th>${ms.map(m=>`<th scope="col"><img src="${m.cover}" alt=""><span class="nm">${esc(m.nome)}</span></th>`).join('')}</tr></thead><tbody>
   ${nrow('Velocidade máxima','velocidade_kmh','km/h')}${nrow('Autonomia','autonomia_km','km')}${nrow('Potência','potencia_w','W')}${nrow('Carga máxima','carga','kg')}
   ${trow('Habilitação',m=>m.cnh?'Exige ACC ou CNH A':'Dispensa CNH e placa')}${trow('Tipo',m=>esc(m.tipo))}${trow('Bateria',m=>esc(m.bateria))}${trow('Recarga',m=>esc(m.recarga))}
   ${trow('Leva garupa',m=>m.garupa?'Sim':'Não informado')}${trow('Partida por NFC',m=>m.nfc?'Sim':'Não')}</tbody></table>`;
@@ -785,8 +785,8 @@ function openDet(m){
   const man=$('#d-manual');man.hidden=!m.manual;if(m.manual)man.href=base+m.manual;
   const link=location.href.split('#')[0]+'#'+m.slug;
   $('#d-wa').href='https://wa.me/?text='+encodeURIComponent(`Olha a ${m.nome} da MotoChefe: ${m.velocidade_kmh} km/h e ${m.autonomia_km} km de autonomia. ${link}`);
-  const th=$('#d-thumbs'),show=i=>{$('#d-main').innerHTML=`<img src="${m.fotos[i]}" alt="${esc(m.nome)}">`;th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',i===j))};
-  th.innerHTML=m.fotos.map((f,i)=>`<button aria-label="Foto ${i+1}"><img src="${f}" alt="" loading="lazy"></button>`).join('');
+  const th=$('#d-thumbs'),show=i=>{$('#d-main').innerHTML=`<img src="${m.galeria[i]}" alt="${esc(m.nome)}">`;th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',i===j))};
+  th.innerHTML=m.galeria.map((f,i)=>`<button aria-label="Foto ${i+1}"><img src="${f}" alt="" loading="lazy"></button>`).join('');
   th.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i));show(0);
   const ds=DESTAQUES[m.slug]||[];
   $('#d-feats').hidden=!ds.length;
@@ -879,7 +879,7 @@ function calc(){
 /* ----- Vitrine ----- */
 const vt={i:0,l:[],t:null};
 function vtShow(){const m=vt.l[vt.i];$('#vt-name').textContent=m.nome;$('#vt-kind').textContent=m.kind;$('#vt-vel').textContent=m.velocidade_kmh;$('#vt-aut').textContent=m.autonomia_km;$('#vt-pot').textContent=num(m.potencia_w);
-  const im=$('#vt-img');im.style.animation='none';void im.offsetWidth;im.style.animation='';im.src=m.fotos[0];im.alt=m.nome;
+  const im=$('#vt-img');im.style.animation='none';void im.offsetWidth;im.style.animation='';im.src=m.cover;im.alt=m.nome;
   const p=$('#vt-prog');p.classList.remove('run');void p.offsetWidth;p.classList.add('run');clearTimeout(vt.t);vt.t=setTimeout(()=>vtGo(1),7000)}
 function vtGo(d){vt.i=(vt.i+d+vt.l.length)%vt.l.length;vtShow()}
 function vtOpen(){const f=filtered();vt.l=f.length?f:M;vt.i=0;$('#vt').classList.add('open');pauseAll();document.body.style.overflow='hidden';vtShow();
@@ -929,7 +929,7 @@ fetch('motos.json').then(r=>r.json()).then(d=>{
   M=d.motos;base=d.base_imagens;M.forEach(enrich);
   $('#c-model').innerHTML=M.map(m=>`<option value="${m.slug}">${esc(m.nome)}</option>`).join('');$('#c-model').value='sofia';
   $('#ar-model').innerHTML=$('#c-model').innerHTML;
-  $('#gar-img').src=M.find(m=>m.slug==='sofia').fotos[0];
+  $('#gar-img').src=M.find(m=>m.slug==='sofia').cover;
   chips();grid();buildRoad();cnh();reels();tray();
   const m=M.find(x=>x.slug===location.hash.slice(1));if(m)openDet(m);
 });
