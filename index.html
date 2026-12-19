@@ -611,7 +611,7 @@ dialog::backdrop{background:rgba(20,22,24,.8)}
       <ul id="d-specs"></ul>
       <div class="ac">
         <button class="btn lane" id="d-ar">Ver na sua garagem</button>
-        <a class="btn" id="d-wa" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+        <a class="btn" id="d-wa" target="_blank" rel="noopener">Compartilhar</a>
         <a class="btn ghost" href="#lojas" data-closelink>Agendar test ride</a>
         <a class="btn ghost" id="d-manual" target="_blank" rel="noopener">Manual em PDF</a>
       </div>
@@ -785,7 +785,9 @@ function openDet(m){
   $('#d-specs').innerHTML=m.especificacoes.map(s=>`<li>${esc(s)}</li>`).join('');
   const man=$('#d-manual');man.hidden=!m.manual;if(m.manual)man.href=base+m.manual;
   const link=location.href.split('#')[0]+'#'+m.slug;
-  $('#d-wa').href='https://wa.me/?text='+encodeURIComponent(`Olha a ${m.nome} da MotoChefe: ${m.velocidade_kmh} km/h e ${m.autonomia_km} km de autonomia. ${link}`);
+  const shareTxt=`Olha a ${m.nome} da MotoChefe: ${m.velocidade_kmh} km/h e ${m.autonomia_km} km de autonomia.`;
+  $('#d-wa').href='https://wa.me/?text='+encodeURIComponent(shareTxt+' '+link);
+  $('#d-wa').onclick=e=>{if(navigator.share){e.preventDefault();navigator.share({title:`${m.nome} · MotoChefe`,text:shareTxt,url:link}).catch(()=>{})}};
   const th=$('#d-thumbs'),show=i=>{$('#d-main').innerHTML=`<img src="${m.galeria[i]}" alt="${esc(m.nome)}">`;th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',i===j))};
   th.innerHTML=m.galeria.map((f,i)=>`<button aria-label="Foto ${i+1}"><img src="${f}" alt="" loading="lazy"></button>`).join('');
   th.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i));show(0);
