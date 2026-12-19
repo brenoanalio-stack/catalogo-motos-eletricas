@@ -339,6 +339,47 @@ dialog::backdrop{background:rgba(20,22,24,.8)}
 .vt .bot p{color:#a9b0b6;font-size:15px}
 @media(max-width:800px){.vt{padding:18px}.vt .mid{grid-template-columns:1fr;gap:10px}.vt .st{gap:20px;margin-top:18px}.vt .st b{font-size:34px}.vt .pic img{max-height:38vh}}
 
+/* ----- Abertura: X12 na orla de Copacabana ----- */
+.ab{position:relative;height:320vh;background:var(--asphalt)}
+.ab-scene{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));overflow:hidden;background:linear-gradient(#7DBCE6,#CFE7F1 52%)}
+.ab-scene>*{position:absolute}
+.ab-dusk{inset:0;background:linear-gradient(#3C5A8C,#E98F6A 40%,#FFD27A 52%);opacity:0}
+.ab-sun{left:72%;width:min(14vh,90px);aspect-ratio:1;border-radius:50%;background:#FFE7A8;box-shadow:0 0 60px 20px rgba(255,214,130,.55);top:26%}
+.ab-mtn{left:0;bottom:48%;width:180%;height:24%;will-change:transform}
+.ab-mtn svg{width:100%;height:100%;display:block}
+.ab-sea{left:0;right:0;top:52%;height:18%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='36'%3E%3Cpath d='M0 18 C30 10 60 10 90 18 S150 26 180 18' stroke='white' stroke-opacity='.5' stroke-width='2' fill='none'/%3E%3Cpath d='M150 32 C170 27 190 27 210 32' stroke='white' stroke-opacity='.35' stroke-width='2' fill='none'/%3E%3C/svg%3E") repeat,linear-gradient(#2A7FA8,#4FB0C6 80%,#BFE6E3)}
+.ab-sand{left:0;right:0;top:70%;height:12%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='70'%3E%3Cpath d='M60 32 V66' stroke='%23555' stroke-width='3'/%3E%3Cpath d='M18 34 Q60 -4 102 34Z' fill='%23F28C28'/%3E%3Cpath d='M46 34 Q60 6 74 34Z' fill='%23FFF3D6'/%3E%3Crect x='120' y='58' width='44' height='9' rx='2' fill='%23D94F6A'/%3E%3Cpath d='M230 36 V66' stroke='%23555' stroke-width='3'/%3E%3Cpath d='M192 38 Q230 4 268 38Z' fill='%231F7A5C'/%3E%3Cpath d='M218 38 Q230 12 242 38Z' fill='%23F4C21F'/%3E%3C/svg%3E") repeat-x left bottom/auto 90%,linear-gradient(#F3E0B5,#E8CF98)}
+.ab-postos{left:0;right:0;top:58%;height:24%;pointer-events:none}
+.posto{position:absolute;bottom:0;width:70px;margin-left:-35px;text-align:center;will-change:transform}
+.posto svg{width:56px;height:auto;display:block;margin:0 auto}
+.posto b{display:inline-block;font-size:11px;font-weight:800;background:#fff;color:var(--asphalt);padding:1px 6px;border-radius:4px;margin-bottom:3px;white-space:nowrap}
+.ab-palms{left:0;right:0;bottom:12%;height:46%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='320'%3E%3Cg id='p'%3E%3Cpath d='M92 320 C96 250 104 180 128 110' stroke='%23866443' stroke-width='12' fill='none' stroke-linecap='round'/%3E%3Cg stroke='%232D6A3A' stroke-width='9' fill='none' stroke-linecap='round'%3E%3Cpath d='M128 110 C100 80 70 80 40 100'/%3E%3Cpath d='M128 110 C110 70 90 55 60 55'/%3E%3Cpath d='M128 110 C130 70 150 50 180 45'/%3E%3Cpath d='M128 110 C160 85 190 90 215 110'/%3E%3Cpath d='M128 110 C150 115 170 135 180 160'/%3E%3Cpath d='M128 110 C105 120 90 140 85 165'/%3E%3C/g%3E%3C/g%3E%3Cuse href='%23p' transform='translate(280 60) scale(.8)'/%3E%3C/svg%3E") repeat-x left bottom/auto 100%}
+.ab-bike{left:0;right:0;bottom:12%;height:7%;background:repeating-linear-gradient(90deg,transparent 0 40px,rgba(255,255,255,.75) 40px 70px) center/100% 3px no-repeat,#A8453A;border-top:3px solid #fff}
+.ab-walk{left:0;right:0;bottom:0;height:12%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'%3E%3Crect width='160' height='48' fill='%23F4F2EC'/%3E%3Cpath d='M0 16 C26 4 54 4 80 16 C106 28 134 28 160 16 L160 30 C134 42 106 42 80 30 C54 18 26 18 0 30Z' fill='%231C1F22'/%3E%3C/svg%3E") repeat;border-top:3px solid #fff}
+.ab-moto{bottom:calc(12% + 1.2%);left:0;width:min(46vh,48vw);will-change:transform}
+.ab-moto img{width:100%;display:block;transform-origin:50% 100%}
+.ab-moto::before{content:"";position:absolute;right:72%;top:42%;width:60%;height:34%;background:repeating-linear-gradient(transparent 0 10px,rgba(255,255,255,.85) 10px 12px);-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000);opacity:0;transition:opacity .2s}
+.ab.moving .ab-moto::before{opacity:.8}
+.ab.moving .ab-moto img{animation:ab-bob .18s ease-in-out infinite alternate}
+@keyframes ab-bob{to{transform:translateY(-1.5%) rotate(-.4deg)}}
+.ab-hud{top:20px;right:24px;background:rgba(28,31,34,.86);color:#fff;border-radius:14px;padding:12px 16px;min-width:190px;opacity:0;font-size:13px}
+.ab-hud .k{font-size:30px;font-weight:800;font-stretch:125%;line-height:1;display:block;margin:2px 0 8px}
+.ab-hud .bat{height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:4px}
+.ab-hud .bat i{display:block;height:100%;width:100%;background:var(--lane)}
+.ab-hud small{color:#c9cdd1}
+.ab-intro{inset:0;display:grid;place-items:center;align-content:center;gap:22px;background:var(--asphalt);color:#fff;text-align:center;padding:24px}
+.ab-intro img{width:min(34vh,220px);height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.4))}
+.ab-intro p{font-size:clamp(18px,2.4vw,24px);font-weight:700;max-width:22ch}
+.ab-intro .cue{width:28px;height:44px;border:3px solid #fff;border-radius:16px;position:relative}
+.ab-intro .cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--lane);animation:ab-cue 1.4s ease-in-out infinite}
+@keyframes ab-cue{60%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+.ab-end{left:max(24px,calc((100% - 1216px)/2));top:8%;max-width:520px;background:#fff;border-radius:18px;padding:24px 26px;opacity:0;visibility:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.5)}
+.ab-end h2{font-size:clamp(26px,3.4vw,40px);line-height:1.02;margin-bottom:10px}
+.ab-end p{color:#3c4247;margin-bottom:16px}
+.ab-end .acts{display:flex;flex-wrap:wrap;gap:10px}
+.ab-skip{right:20px;bottom:calc(12% + 7% + 14px);background:rgba(28,31,34,.8);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;text-decoration:none;z-index:3}
+#h-hero{scroll-margin-top:calc(var(--hd) + 40px)}
+@media(max-width:700px){.ab-hud{top:12px;right:12px;min-width:0;padding:10px 12px}.ab-hud .k{font-size:22px}.ab-end{left:14px;right:14px;top:5%;padding:18px}.ab-moto{width:62vw}.ab-skip{right:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -382,6 +423,32 @@ dialog::backdrop{background:rgba(20,22,24,.8)}
 </div>
 
 <main id="topo">
+<section class="ab" id="abertura" aria-label="Abertura: a X12 passeando pela orla de Copacabana">
+  <div class="ab-scene">
+    <div class="ab-dusk" aria-hidden="true"></div>
+    <div class="ab-sun" aria-hidden="true"></div>
+    <div class="ab-mtn" aria-hidden="true"><svg viewBox="0 0 2400 300" preserveAspectRatio="none"><path fill="#86A0B5" d="M1000 300 C1200 250 1400 270 1600 255 C1700 248 1800 270 1900 300Z"/><path fill="#7893AA" d="M150 300 C200 240 260 220 320 230 C360 236 380 260 400 300Z"/><path fill="#6D8AA3" d="M330 300 C360 200 380 80 450 60 C510 50 530 120 540 200 C548 250 560 280 580 300Z"/><path fill="#7893AA" d="M1950 300 C2000 200 2040 120 2080 110 C2110 105 2120 160 2140 170 C2160 140 2190 90 2220 95 C2260 100 2290 220 2350 300Z"/><path fill="#56777F" d="M650 300 C720 220 820 160 890 170 C960 180 1010 250 1060 300Z"/></svg></div>
+    <div class="ab-sea" aria-hidden="true"></div>
+    <div class="ab-sand" aria-hidden="true"></div>
+    <div class="ab-postos" aria-hidden="true"></div>
+    <div class="ab-palms" aria-hidden="true"></div>
+    <div class="ab-bike" aria-hidden="true"></div>
+    <div class="ab-walk" aria-hidden="true"></div>
+    <div class="ab-moto" aria-hidden="true"><img src="imagens/x12/capa.webp" alt=""></div>
+    <div class="ab-hud" aria-hidden="true"><small>X12 na Avenida Atlântica</small><span class="k" id="ab-km">0,0 km</span><small id="ab-bat-t">Bateria 100%</small><div class="bat"><i id="ab-bat"></i></div></div>
+    <div class="ab-end" id="ab-end">
+      <h2 class="x-wide">Copacabana de ponta a ponta</h2>
+      <p>Do Leme ao Posto 6 são 4 km. Com 50 km de autonomia, a X12 faz esse passeio mais de 12 vezes com uma carga só.</p>
+      <div class="acts"><button class="btn lane" id="ab-x12">Ver a X12</button><a class="btn ghost" href="#h-hero">Ver todos os modelos</a></div>
+    </div>
+    <div class="ab-intro" id="ab-intro">
+      <img src="marca/simbolo.svg" alt="MotoChefe">
+      <p>Role a página e dê uma volta na orla de Copacabana</p>
+      <span class="cue" aria-hidden="true"></span>
+    </div>
+    <a class="ab-skip" href="#h-hero">Pular abertura</a>
+  </div>
+</section>
 <section class="hero" aria-labelledby="h-hero">
   <div class="wrap hero-grid">
     <div>
@@ -936,6 +1003,42 @@ fetch('motos.json').then(r=>r.json()).then(d=>{
   chips();grid();buildRoad();cnh();reels();tray();
   const m=M.find(x=>x.slug===location.hash.slice(1));if(m)openDet(m);
 });
+/* ----- Abertura: X12 na orla ----- */
+(()=>{const ab=document.getElementById('abertura');if(!ab)return;
+const sc=ab.querySelector('.ab-scene'),q=s=>ab.querySelector(s);
+const L={dusk:q('.ab-dusk'),sun:q('.ab-sun'),mtn:q('.ab-mtn'),sea:q('.ab-sea'),sand:q('.ab-sand'),palms:q('.ab-palms'),bike:q('.ab-bike'),walk:q('.ab-walk'),moto:q('.ab-moto'),hud:q('.ab-hud'),intro:q('#ab-intro'),end:q('#ab-end'),km:q('#ab-km'),bat:q('#ab-bat'),batT:q('#ab-bat-t'),postos:q('.ab-postos')};
+const tower=`<svg viewBox="0 0 60 70"><path d="M14 70 L20 34 M46 70 L40 34 M20 52 H40" stroke="#5b5f63" stroke-width="3"/><rect x="10" y="12" width="40" height="22" rx="3" fill="#fff" stroke="#5b5f63" stroke-width="2"/><rect x="10" y="12" width="40" height="7" fill="#D93B30"/><path d="M6 13 L30 2 L54 13Z" fill="#F4C21F"/></svg>`;
+const P=[1,2,3,4,5,6].map(i=>{const d=document.createElement('div');d.className='posto';d.innerHTML=`<b>Posto ${i}</b>${tower}`;L.postos.append(d);return d});
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
+let raf=0,tm=0;
+function draw(){raf=0;
+  const r=ab.getBoundingClientRect();
+  const total=ab.offsetHeight-sc.offsetHeight,top=parseFloat(getComputedStyle(sc).top)||0;
+  const p=cl((top-r.top)/total),W=sc.clientWidth,dist=p*6*W;
+  L.dusk.style.opacity=(p*.9).toFixed(3);
+  L.sun.style.top=(26+p*20)+'%';
+  L.mtn.style.transform=`translateX(${-p*.6*W}px)`;
+  L.sea.style.backgroundPositionX=`${-dist*.18}px,0`;
+  L.sand.style.backgroundPositionX=`${-dist*.45}px,0`;
+  L.palms.style.backgroundPositionX=`${-dist*.75}px`;
+  L.bike.style.backgroundPositionX=`${-dist}px,0`;
+  L.walk.style.backgroundPositionX=`${-dist*1.1}px`;
+  const mw=L.moto.offsetWidth,mx=p<.15?lerp(-mw,.12*W,p/.15):lerp(.12*W,Math.min(.55*W,W-mw-12),(p-.15)/.85);
+  L.moto.style.transform=`translateX(${mx}px)`;
+  const anchor=mx+mw*.55;
+  P.forEach((d,i)=>{d.style.transform=`translateX(${anchor+(i+1-6*p)*W*.45}px)`});
+  const km=p*4;L.km.textContent=km.toFixed(1).replace('.',',')+' km';
+  const b=100-km/50*100;L.bat.style.width=b+'%';L.batT.textContent='Bateria '+Math.round(b)+'%';
+  L.hud.style.opacity=cl((p-.1)/.06)*(1-cl((p-.82)/.08));
+  const io=1-cl(p/.1);L.intro.style.opacity=io;L.intro.style.visibility=io>0?'visible':'hidden';
+  L.intro.querySelector('img').style.transform=`scale(${1-.4*cl(p/.1)})`;
+  const eo=cl((p-.84)/.08);L.end.style.opacity=eo;L.end.style.visibility=eo>0?'visible':'hidden';
+}
+const req=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+addEventListener('scroll',()=>{req();ab.classList.add('moving');clearTimeout(tm);tm=setTimeout(()=>ab.classList.remove('moving'),160)},{passive:true});
+addEventListener('resize',req);draw();
+q('#ab-x12').addEventListener('click',()=>{const m=(typeof M!=='undefined'?M:[]).find(x=>x.slug==='x12');if(m)openDet(m)});
+})();
 </script>
 </body>
 </html>
